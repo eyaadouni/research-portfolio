@@ -66,6 +66,179 @@
           <p>Je travaille en arabe, en français et en anglais. J'essaie tout, je vise l'excellence, et j'aime sortir de l'ordinaire : le défi, le détail, et surtout ce que personne n'a encore touché.</p>
         </div>
       </section>
+
+      <section id="recherche" class="section">
+        <h2 class="section__title">Orchestration intelligente de drones-relais pour les communications V2X</h2>
+
+        <div class="intro">
+          <div class="intro__text">
+            <p>Quand un tronçon de route perd sa couverture réseau, les véhicules connectés perdent leurs échanges V2X : alertes, coordination, freinage d'urgence. Mon mémoire de master, mené au LaBRI (Bordeaux) dans le cadre du projet SAFECYCLOMOVE, apporte une réponse de bout en bout : placer des drones-relais à l'altitude optimale, dimensionner la flotte, affecter chaque drone à sa position par l'algorithme hongrois, et surtout choisir les drones auxquels on peut faire confiance grâce à un indice appris sur les données, l'OTI.</p>
+            <p>Le tout est validé par simulation et intégré dans une plateforme opérationnelle que j'ai développée. Le mémoire est rendu ; un article scientifique issu de ce travail est en cours de rédaction, pour publication après la soutenance.</p>
+          </div>
+          <figure class="intro__video">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/video/drone-couverture-poster.jpg" aria-label="Animation : un drone-relais projette un cône de couverture sur un véhicule">
+              <source src="assets/video/drone-couverture.mp4" type="video/mp4">
+            </video>
+            <figcaption>Un drone-relais rétablit la couverture d'un véhicule. Animation muette, en boucle.</figcaption>
+          </figure>
+        </div>
+
+        <div class="detail">
+          <div class="detail__text">
+            <h3>Le problème</h3>
+            <p>En ville comme sur l'autoroute, des zones blanches coupent les communications entre véhicules et infrastructure. Des drones-relais peuvent les combler, à condition de décider vite et bien : combien de drones, où, à quelle hauteur, et lesquels, dans une flotte dont l'énergie, l'usure et l'historique varient d'une mission à l'autre.</p>
+          </div>
+          <div class="detail__figs">
+            <figure class="fig fig--crop">
+              <img src="assets/img/illustration-ville.jpg" alt="Vue isométrique d'un quartier : zones blanches en rouge, zones couvertes par les drones en vert">
+              <figcaption>Zones blanches (rouge) et couverture rétablie par les drones (vert).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="detail">
+          <div class="detail__text">
+            <h3>Couvrir la zone blanche</h3>
+            <p>Un drone à la hauteur h couvre au sol un rayon qui dépend de sa portée radio D<sub>MAX</sub> et de l'angle d'élévation minimal θ* (modèle d'Al-Hourani). Trop bas, il ne couvre pas la zone ; trop haut, il dépasse le plafond réglementaire de 150 m. L'altitude optimale h* = min(150 m, L/3,75) et la couverture 2·√(D<sub>MAX</sub>² − h²) donnent le nombre de drones nécessaires : trois pour un corridor de 2 500 m sur l'A63.</p>
+          </div>
+          <div class="detail__figs detail__figs--2">
+            <figure class="fig fig--doc">
+              <img src="assets/img/geometrie-couverture.png" alt="Schéma : drone à la hauteur h au-dessus d'une zone blanche de longueur L, distance d3D et angle θ* vers les véhicules">
+              <figcaption>Géométrie de couverture : hauteur h, distance d<sub>3D</sub>, angle θ*, zone blanche L.</figcaption>
+            </figure>
+            <figure class="fig fig--doc">
+              <img src="assets/img/altitude-optimale.png" alt="Schéma : trois hauteurs de drone comparées, la hauteur optimale h* sous le plafond EASA de 150 m">
+              <figcaption>Altitude optimale h*, sous le plafond EASA de 150 m.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="detail">
+          <div class="detail__text">
+            <h3>L'indice de confiance opérationnelle</h3>
+            <p>Quatre dimensions, énergie, état physique, historique et comportement, une somme pondérée, et un facteur de sécurité f(E×P) non compensatoire : si le produit énergie × état physique passe sous 0,15, le score s'effondre, quel que soit l'historique. Les poids sont appris par Random Forest et changent avec la mission : l'historique domine en mission critique (0,67), l'énergie en mission longue (0,55), le comportement en essaim (0,57), l'état physique en conditions difficiles (0,53). Une seule équation, quatre paramétrages.</p>
+          </div>
+          <div class="detail__figs">
+            <figure class="fig fig--doc">
+              <img src="assets/img/equation-oti.png" alt="L'équation de l'OTI : somme pondérée des quatre dimensions multipliée par f(x), avec x = E × P">
+              <figcaption>La forme générale de l'équation.</figcaption>
+            </figure>
+            <figure class="fig fig--doc">
+              <img src="assets/img/equation-instanciee.png" alt="Les quatre équations instanciées avec les poids appris pour les missions critique, longue, essaim et difficile">
+              <figcaption>Les quatre paramétrages appris sur les données.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="sim">
+          <div class="sim__head">
+            <h3>Essayez l'indice OTI</h3>
+            <p>Quatre curseurs, un type de mission, et le score se calcule avec les poids appris et le facteur de sécurité. Descendez l'énergie vers zéro : aucun historique ne la compense.</p>
+          </div>
+          <div class="sim__body">
+            <div class="sim__controls">
+              <label class="sim__mission">Type de mission
+                <select id="sim-mission">
+                  <option value="critique">Critique</option>
+                  <option value="longue">Longue</option>
+                  <option value="essaim">En essaim</option>
+                  <option value="difficile">Difficile</option>
+                </select>
+              </label>
+              <label class="sim__row"><span>Énergie</span><input type="range" id="sim-e" min="0" max="100" step="1" value="82"><output id="sim-e-out">82</output></label>
+              <label class="sim__row"><span>État physique</span><input type="range" id="sim-p" min="0" max="100" step="1" value="74"><output id="sim-p-out">74</output></label>
+              <label class="sim__row"><span>Historique</span><input type="range" id="sim-h" min="0" max="100" step="1" value="88"><output id="sim-h-out">88</output></label>
+              <label class="sim__row"><span>Comportement</span><input type="range" id="sim-c" min="0" max="100" step="1" value="70"><output id="sim-c-out">70</output></label>
+            </div>
+            <div class="sim__result" aria-live="polite">
+              <p class="sim__label">Score OTI</p>
+              <p class="sim__score" id="sim-score">0,82</p>
+              <p class="sim__verdict sim__verdict--ok" id="sim-verdict">Recommandé</p>
+              <p class="sim__factor" id="sim-factor">Facteur de sécurité : 1,00</p>
+              <p class="sim__factor" id="sim-dominant">Dimension dominante : historique (0,67)</p>
+            </div>
+          </div>
+          <p class="sim__note">Les poids sont ceux appris par le modèle pour chaque mission ; les seuils de verdict sont indicatifs.</p>
+        </div>
+
+        <div class="detail">
+          <div class="detail__text">
+            <h3>L'algorithme de sélection</h3>
+            <p>Le filtrage précède le scoring : un drone dangereux est écarté avant même d'être noté. Sur une flotte de 12 drones, 3 sont écartés par le facteur de sécurité, 9 sont scorés, 1 est assigné. Une hystérésis à deux seuils (alerte à 0,15, retour à 0,18) stabilise la décision face au bruit des capteurs. Les poids changent avec la mission ; l'algorithme, lui, ne change pas.</p>
+          </div>
+          <div class="detail__figs">
+            <figure class="fig fig--doc">
+              <img src="assets/img/algorithme-selection.png" alt="Diagramme de l'algorithme : contexte, filtrage par le facteur de sécurité, scoring OTI, hystérésis, sélection de l'OTI maximal">
+              <figcaption>Contexte, filtrage, scoring, décision.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="detail detail--stack">
+          <div class="detail__text">
+            <h3>Apprentissage et validation</h3>
+            <p>Les poids sont appris sur 2 000 échantillons par mission et vérifiés par Monte-Carlo : sur 50 tirages, les dimensions dominantes restent identiques. Trois modèles comparés, Random Forest, XGBoost et LightGBM ; Random Forest retenu (R² 0,386 contre 0,351 et 0,341, les quatre dominantes retrouvées), avec des écarts faibles que je ne survends pas. Le succès d'une mission est défini par la physique, jamais par l'indice lui-même : pas de circularité. Côté couverture, la validation sous SUMO montre que la formule d'altitude double la couverture utile.</p>
+          </div>
+          <div class="detail__figs">
+            <figure class="fig fig--doc">
+              <img src="assets/img/poids-appris.png" alt="Quatre diagrammes en barres : poids appris par dimension pour chaque type de mission">
+              <figcaption>Poids appris par dimension et par mission : une dominante différente à chaque fois.</figcaption>
+            </figure>
+          </div>
+          <div class="detail__figs detail__figs--2">
+            <figure class="fig fig--doc">
+              <img src="assets/img/montecarlo.png" alt="Résultats de la validation Monte-Carlo">
+              <figcaption>Monte-Carlo : stabilité des dominantes sur 50 tirages.</figcaption>
+            </figure>
+            <figure class="fig fig--doc">
+              <img src="assets/img/comparaison-modeles.png" alt="Comparaison des R² de Random Forest, XGBoost et LightGBM">
+              <figcaption>Random Forest, XGBoost, LightGBM : R² et dominantes par mission.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="detail detail--stack">
+          <div class="detail__text">
+            <h3>La plateforme</h3>
+            <p>Une application complète en React/TypeScript : carte réelle de Bordeaux, détection du type de mission, sélection OTI expliquée, affectation, journal en temps réel, simulation de déviation, jumeau numérique et apprentissage en ligne. À la demande de mon encadrante, la plateforme n'est pas publique avant la soutenance ; le déploiement suivra. En attendant, survolez et cliquez les captures : chacune est expliquée, et le document qui détaille les composants est téléchargeable.</p>
+          </div>
+          <div class="gallery" id="gallery" aria-label="Captures de la plateforme"></div>
+          <p class="detail__actions">
+            <a class="btn btn--accent" href="assets/docs/plateforme-oti-composants.pdf" download>Composants de la plateforme (PDF)</a>
+            <a class="btn" href="assets/docs/memoire-eya-adouni.pdf">Mémoire de master (PDF)</a>
+          </p>
+        </div>
+
+        <aside class="note">
+          <h3>Ce que ce travail ne prétend pas</h3>
+          <p>Les drones sont simulés : c'est une preuve de concept, dont l'architecture est prête à recevoir un flux de données réel. Trois dimensions sur quatre sont calibrées sur des jeux de données publics (NASA Battery, RflyMAD, mesures de vibrations) ; l'historique de mission est généré. Ces limites sont documentées dans le mémoire.</p>
+        </aside>
+
+        <dl class="meta">
+          <dt>Cadre</dt>
+          <dd>Stage de recherche au LaBRI / ENSEIRB-MATMECA, Bordeaux, du 1er juin au 24 juillet 2026, projet SAFECYCLOMOVE.</dd>
+          <dt>Encadrement</dt>
+          <dd>Mme Hend Marouane, Pr. Mohamed Mosbah, M. Royston, M. Hassene Mnif.</dd>
+          <dt>Outils</dt>
+          <dd>Python (scikit-learn, XGBoost, LightGBM), SUMO, React / TypeScript / Vite, Leaflet.</dd>
+          <dt>Publication</dt>
+          <dd>Article scientifique en cours de rédaction, soumission prévue après la soutenance.</dd>
+        </dl>
+
+        <dialog class="lightbox" id="lightbox" aria-label="Capture de la plateforme">
+          <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Fermer">×</button>
+          <div class="lightbox__media"><img id="lightbox-img" src="" alt=""><p class="lightbox__empty" id="lightbox-empty" hidden>Capture à venir</p></div>
+          <div class="lightbox__text">
+            <h4 id="lightbox-title"></h4>
+            <p id="lightbox-desc"></p>
+          </div>
+          <div class="lightbox__nav">
+            <button type="button" class="btn" id="lightbox-prev">Précédente</button>
+            <span id="lightbox-count"></span>
+            <button type="button" class="btn" id="lightbox-next">Suivante</button>
+          </div>
+        </dialog>
+      </section>
     </main>
 
   </div>
