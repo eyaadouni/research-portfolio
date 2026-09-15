@@ -207,9 +207,15 @@ a:hover {
 }
 
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   gap: 6px;
-  margin-bottom: 56px;
+  margin: -12px 0 44px;
+  padding: 14px 0 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -234,13 +240,26 @@ a:hover {
   background: var(--surface);
 }
 
-.nav a[aria-current="true"] {
+.nav a[aria-current] {
   color: var(--accent-ink);
   background: var(--accent);
 }
 
 .section {
   margin-bottom: 96px;
+}
+
+.page-section {
+  display: none;
+}
+
+.page-section.is-active {
+  display: block;
+  animation: rise 0.45s ease-out both;
+}
+
+.placeholder {
+  color: var(--muted);
 }
 
 .hook {
@@ -364,6 +383,83 @@ sub {
   flex-wrap: wrap;
   gap: 10px;
   margin: 4px 0 0;
+}
+
+/* Tableau et équations */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.equation {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.01em;
+}
+
+.equation--small {
+  margin-bottom: 14px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.equations {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 16.5px;
+}
+
+.equations p {
+  margin: 0;
+}
+
+.equations strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.equations__label {
+  display: inline-block;
+  min-width: 82px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.detail__figs--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* Figures */
@@ -756,7 +852,7 @@ sub {
 }
 
 .sim__note {
-  margin: 0;
+  margin: 16px 0 0;
   font-size: 13px;
   color: var(--muted);
 }
@@ -835,18 +931,39 @@ sub {
     grid-column: 1 / -1;
   }
 
-  .nav {
-    margin-bottom: 36px;
-  }
-
   .section {
     margin-bottom: 64px;
   }
 
   .intro,
   .detail,
-  .detail__figs--2 {
+  .detail__figs--2,
+  .detail__figs--3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    margin: -8px -16px 32px;
+    padding: 12px 16px;
+  }
+
+  .equations {
+    font-size: 14.5px;
+  }
+
+  .equations__label {
+    display: block;
+    min-width: 0;
+    margin-bottom: 2px;
+  }
+
+  .table {
+    font-size: 13.5px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 6px;
   }
 
   .detail {
