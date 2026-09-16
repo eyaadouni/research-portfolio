@@ -276,7 +276,8 @@
 })();
 
 // =============================================================================
-// Scènes générées : couverture interactive, relève animée, figures de l'OTI
+// Scènes générées : couverture interactive, coordination de plusieurs appareils,
+// figures de l'OTI
 // =============================================================================
 (function () {
   "use strict";
@@ -306,6 +307,12 @@
 
   function fr(n, d) { return n.toFixed(d).replace(".", ","); }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  // Un élément est visible s'il a un offsetParent (donc pas dans un onglet
+  // fermé en display:none) et si l'onglet du navigateur lui-même est actif.
+  function isVisible(node) {
+    return !document.hidden && !!node.offsetParent;
+  }
 
   function drone(parent, x, y, color, extraClass) {
     var g = el("g", { class: "drone" + (extraClass ? " " + extraClass : ""), transform: "translate(" + x + " " + y + ")" }, parent);
@@ -374,6 +381,14 @@
     }
 
     function frame() {
+      // Onglet Recherche pas affiché, ou navigateur en arrière-plan :
+      // on ne reconstruit rien, on se contente de revérifier un peu plus
+      // tard au lieu de tourner à 60 images/seconde pour rien.
+      if (!isVisible(covScene)) {
+        window.setTimeout(function () { if (!reduceMotion) { window.requestAnimationFrame(frame); } }, 400);
+        return;
+      }
+
       var r = compute();
       var pos = positions(r.N);
       var half = r.couv / 2;
@@ -459,11 +474,11 @@
     if (reduceMotion) { frame(); } else { window.requestAnimationFrame(frame); }
   }
 
-    // --- 2. Coordination de plusieurs appareils -----------------------------
+  // --- 2. Coordination de plusieurs appareils -----------------------------
   var relayScene = document.getElementById("relay-scene");
   if (relayScene) {
     var RX0 = 60, RX1 = 660, RGROUND = 580, RHOVER = 140;
-var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspectRatio: "xMidYMid meet" }, relayScene);
+    var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspectRatio: "xMidYMid meet" }, relayScene);
 
     var N_DRONES = 3;
     var dronePos = [];
@@ -474,6 +489,12 @@ var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspect
     var carSpeed = 2.1;
 
     function relayFrame() {
+      // Même principe : rien à faire si l'onglet Recherche n'est pas ouvert.
+      if (!isVisible(relayScene)) {
+        window.setTimeout(function () { if (!reduceMotion) { window.requestAnimationFrame(relayFrame); } }, 400);
+        return;
+      }
+
       if (!reduceMotion) {
         carX += carSpeed;
         if (carX > RX1 + 10) { carX = RX0 - 10; }
@@ -508,8 +529,6 @@ var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspect
     if (reduceMotion) { relayFrame(); } else { window.requestAnimationFrame(relayFrame); }
   }
 
-
-    
   // --- 3. Facteur de sécurité ---------------------------------------------
   var sigSvg = document.getElementById("sig-svg");
   if (sigSvg) {
