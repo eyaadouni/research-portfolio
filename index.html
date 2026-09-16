@@ -7,11 +7,17 @@
   <meta name="description" content="Portfolio de recherche d'Eya Adouni : optimisation des communications V2X dans les zones blanches par une gestion intelligente du trafic de drones (ENET'Com Sfax, LaBRI Bordeaux, 2026).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu" data-i18n="skip.link">Aller au contenu</a>
+
+  <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+    <button type="button" data-lang="fr" class="lang-switch__btn is-active">FR</button>
+    <button type="button" data-lang="en" class="lang-switch__btn">EN</button>
+    <button type="button" data-lang="ar" class="lang-switch__btn">AR</button>
+  </div>
 
   <div class="page">
 
@@ -36,47 +42,91 @@
       </div>
 
       <h1 class="card__name">Eya Adouni</h1>
-      <p class="card__role">Mastère de Recherche STIC<br>ENET'Com, Université de Sfax</p>
-      <p class="card__status">Stage de recherche LaBRI / ENSEIRB-MATMECA, Bordeaux, 2026.<br>Basée à Gabès, Tunisie, mobile en France.</p>
+      <p class="card__role" data-i18n="card.role">Mastère de Recherche STIC<br>ENET'Com, Université de Sfax</p>
+      <p class="card__status" data-i18n="card.status">Stage de recherche LaBRI / ENSEIRB-MATMECA, Bordeaux, 2026.<br>Basée à Gabès, Tunisie, mobile en France.</p>
 
       <ul class="card__links">
-        <li><a href="mailto:eyaadouni03@gmail.com">Email</a></li>
+        <li><a href="mailto:eyaadouni03@gmail.com" data-i18n="card.link.email">Email</a></li>
         <li><a href="https://www.linkedin.com/in/eya-adouni-716b5337b/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/eyaadouni" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="assets/docs/cv.pdf" download>CV (PDF)</a></li>
+        <li><a href="assets/docs/cv-fr.pdf" download data-i18n="card.link.cvFr">CV (FR)</a></li>
+        <li><a href="assets/docs/cv-en.pdf" download data-i18n="card.link.cvEn">CV (EN)</a></li>
       </ul>
+
+      <div class="card__resume">
+        <h2 class="card__resume-title" data-i18n="card.resume.education">Parcours académique</h2>
+        <ul class="resume-timeline">
+          <li>
+            <span class="resume-timeline__year">2024 – présent</span>
+            <span class="resume-timeline__label" data-i18n="card.resume.master">Mastère de Recherche STIC — ENET'Com, Sfax</span>
+          </li>
+          <li>
+            <span class="resume-timeline__year">2021 – 2024</span>
+            <span class="resume-timeline__label" data-i18n="card.resume.licence">Licence DSI — ISET Djerba</span>
+          </li>
+          <li>
+            <span class="resume-timeline__year">2021</span>
+            <span class="resume-timeline__label" data-i18n="card.resume.bac">Bac Sciences Expérimentales</span>
+          </li>
+        </ul>
+
+        <h2 class="card__resume-title" data-i18n="card.resume.skills">Compétences techniques</h2>
+        <ul class="skills-tags">
+          <li>React</li>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>MongoDB</li>
+          <li>PHP</li>
+          <li>Laravel</li>
+          <li>Flutter</li>
+          <li>React Native</li>
+          <li>Python</li>
+          <li>SQL</li>
+          <li>HTML / CSS</li>
+          <li>Git</li>
+        </ul>
+
+        <h2 class="card__resume-title" data-i18n="card.resume.languages">Langues</h2>
+        <ul class="languages-list">
+          <li><span data-i18n="card.resume.lang.ar">Arabe</span><span class="languages-list__level" data-i18n="card.resume.level.native">Langue maternelle</span></li>
+          <li><span data-i18n="card.resume.lang.fr">Français</span><span class="languages-list__level" data-i18n="card.resume.level.fluent1">Courant</span></li>
+          <li><span data-i18n="card.resume.lang.en">Anglais</span><span class="languages-list__level" data-i18n="card.resume.level.fluent2">Courant</span></li>
+        </ul>
+      </div>
     </aside>
 
     <main class="content" id="contenu">
       <nav class="nav" aria-label="Pages du site">
-        <a href="#a-propos" data-page="a-propos">À propos</a>
-        <a href="#recherche" data-page="recherche">Recherche</a>
-        <a href="#projets" data-page="projets">Projets</a>
-        <a href="#parcours" data-page="parcours">Parcours</a>
-        <a href="#contact" data-page="contact">Contact</a>
+        <a href="#a-propos" data-page="a-propos" data-i18n="nav.about">À propos</a>
+        <a href="#recherche" data-page="recherche" data-i18n="nav.research">Recherche</a>
+        <a href="#projets" data-page="projets" data-i18n="nav.projects">Projets</a>
+        <a href="#certificats" data-page="certificats" data-i18n="nav.certificates">Certificats</a>
+        <a href="#experience" data-page="experience" data-i18n="nav.experience">Expérience</a>
       </nav>
 
       <!-- ===================== À PROPOS ===================== -->
       <section id="a-propos" class="section page-section">
-        <h2 class="hook">Je fais ce qui n'a pas encore été fait.</h2>
+        <h2 class="hook" data-i18n="about.hook">Qui suis-je ?</h2>
         <div class="prose">
-          <p>Je suis Eya Adouni, et la technologie, c'est chez moi. Back-end, front-end, web, mobile : je construis des applications complètes, de la base de données à l'interface, en MERN, PHP/Laravel, Flutter ou React Native. Mon projet de fin de licence, AlloProf, a été élu meilleur projet de l'année de mon département, présenté en amphithéâtre et distingué par le ministère. Ce jour-là, j'ai compris que « ça marche » ne me suffirait jamais : je veux que ce soit excellent.</p>
-          <p>Mon premier amour, c'est l'astronomie. Fan de la NASA depuis l'enfance, j'ai dévoré les livres, les articles et les publications scientifiques sur le sujet, en autodidacte, parce que personne ne l'enseignait autour de moi. Mon bac scientifique aurait pu m'envoyer vers la santé. J'ai choisi l'informatique, et je n'ai jamais regardé en arrière.</p>
-          <p>Sur le campus, j'étais celle qui prend le micro. Secrétaire générale du principal club de mon foyer, puis de la branche étudiante IEEE de mon université, j'ai organisé des hackathons et des événements bien au-delà du campus, négocié avec des institutions, convaincu de grands noms de nous sponsoriser, et formé mes camarades aux bases de l'IA, au développement React/Node.js et à la cybersécurité.</p>
-          <p>Ensuite, j'ai choisi le plus dur. Le Mastère de Recherche STIC de l'ENET'Com Sfax, pour mêler le code aux réseaux, aux mathématiques et à la physique. Nouveaux chapitres, nouveaux réflexes, et une vraie joie à exceller là où je ne m'attendais pas. C'est là que je suis entrée dans la recherche : un sujet de mémoire décroché après un entretien de compétences, une présentation d'avancement devant un professeur du LaBRI, et l'invitation à Bordeaux qui a suivi. Deux mois de stage, un projet mené jusqu'au bout : optimiser les communications V2X par une orchestration intelligente de drones-relais, avec un indice de confiance appris par machine learning.</p>
-          <p>Je travaille en arabe, en français et en anglais. J'essaie tout, je vise l'excellence, et j'aime sortir de l'ordinaire : le défi, le détail, et surtout ce que personne n'a encore touché.</p>
+          <p data-i18n="about.p1">Je suis développeuse Full-Stack et jeune chercheuse, passionnée par l'informatique, les nouvelles technologies et tout ce qui me pousse à apprendre, créer et aller plus loin.</p>
+          <p data-i18n="about.p2">Ma curiosité pour les sciences a commencé bien avant l'informatique. Depuis mon enfance, je suis fascinée par l'astronomie et l'exploration spatiale. Je passais des heures à lire des livres, des articles scientifiques et à apprendre par moi-même grâce aux ressources disponibles en ligne. Cette curiosité m'a finalement conduite vers l'informatique, un choix que j'ai fait par conviction après mon Baccalauréat en Sciences Expérimentales.</p>
+          <p data-i18n="about.p3">Au fil de mon parcours, j'ai développé de solides compétences en développement Frontend et Backend, développement Web et Mobile, IA, réseaux et cybersécurité. J'ai également toujours aimé prendre des initiatives et travailler avec les autres. En tant que Secrétaire Générale de l'IEEE Student Branch, j'ai organisé des événements, représenté mon université, pris la parole en public et collaboré avec des partenaires et des entrepreneurs.</p>
+          <p data-i18n="about.p4">J'ai ensuite choisi la voie de la recherche à travers un Mastère de Recherche en STIC à l'ENET'Com. Mes travaux sur l'optimisation des communications V2X par une orchestration intelligente du trafic de drones m'ont donné l'opportunité de rejoindre le LaBRI à Bordeaux pendant deux mois et demi et de découvrir un nouvel environnement scientifique et international.</p>
+          <p data-i18n="about.p5">Je suis une personne curieuse, ambitieuse et toujours prête à relever de nouveaux défis. J'aime explorer des domaines différents, expérimenter, apprendre et surtout construire des choses nouvelles plutôt que de simplement suivre ce qui existe déjà.</p>
+          <p class="prose__tagline" data-i18n="about.tagline">La curiosité a commencé le voyage. La technologie l'a façonné. La recherche lui donne aujourd'hui une nouvelle direction.</p>
+          <p class="prose__languages" data-i18n="about.languages">Arabe 🇹🇳 · Français 🇫🇷 · Anglais 🇬🇧</p>
         </div>
       </section>
 
       <!-- ===================== RECHERCHE ===================== -->
       <section id="recherche" class="section page-section">
-        <h2 class="section__title">Optimisation des communications V2X dans les zones blanches par une gestion intelligente du trafic de drones</h2>
+        <h2 class="section__title" data-i18n="research.title">Optimisation des communications V2X dans les zones blanches par une gestion intelligente du trafic de drones</h2>
 
         <div class="intro">
           <div class="intro__text">
-            <p>Mémoire de Mastère de Recherche STIC (ENET'Com Sfax), mené en partie à l'ENET'Com et en partie à l'ENSEIRB-MATMECA, à Bordeaux, dans le cadre d'un stage de recherche financé par le LaBRI, du 1er juin au 24 juillet 2026.</p>
-            <p>Quand un tronçon de route perd sa couverture V2X, des drones-relais peuvent la rétablir. Mais parmi les appareils disponibles, lequel engager ? La littérature optimise où envoyer un drone, jamais lequel. Ce mémoire y répond par un indice de confiance opérationnelle (OTI), intégré dans une plateforme complète, du calcul de l'altitude de vol jusqu'à la justification de chaque recommandation.</p>
-            <p>Mémoire rendu en septembre 2026. Un article scientifique issu de ce travail est en cours de rédaction, pour publication après la soutenance.</p>
+            <p data-i18n="research.intro.p1">Mémoire de Mastère de Recherche STIC (ENET'Com Sfax), mené en partie à l'ENET'Com et en partie à l'ENSEIRB-MATMECA, à Bordeaux, dans le cadre d'un stage de recherche financé par le LaBRI, du 1er juin au 24 juillet 2026.</p>
+            <p data-i18n="research.intro.p2">Quand un tronçon de route perd sa couverture V2X, ce mémoire la recrée depuis le ciel. D'abord la couverture elle-même : où placer un drone-relais au-dessus de la zone blanche, à quelle altitude pour que chaque véhicule le voie sous un angle suffisant, combien d'appareils quand la zone est trop longue, et comment les relever quand la mission dure plus que leur autonomie. Ensuite la question que la littérature laisse ouverte : parmi les appareils disponibles, lequel engager ? J'y réponds par un indice de confiance opérationnelle (OTI), qui note chaque drone sur quatre dimensions avec des poids appris sur les données, et je l'intègre dans une plateforme complète, du calcul de l'altitude jusqu'à la justification de chaque recommandation.</p>
+            <p data-i18n="research.intro.p3">Mémoire rendu en septembre 2026. Un article scientifique issu de ce travail est en cours de rédaction, pour publication après la soutenance.</p>
           </div>
           <figure class="intro__video">
             <video autoplay muted loop playsinline preload="metadata" poster="assets/video/drone-couverture-poster.jpg" aria-label="Animation : un drone-relais projette un cône de couverture sur un véhicule">
@@ -86,11 +136,34 @@
           </figure>
         </div>
 
+        <!-- 1. Couverture : simulateur généré -->
         <div class="detail detail--stack">
           <div class="detail__text">
             <h3>Couvrir la zone blanche</h3>
-            <p>La zone blanche est un segment de route de longueur L. L'appareil est placé à la verticale de son centre, à l'altitude h ; le véhicule le plus éloigné le voit sous l'angle de site θ, et seule la corde de route contenue dans le disque couvert compte. Trois environnements, trois angles optimaux d'après Al-Hourani, donc trois équations d'altitude, plafonnées à 120 m par le règlement européen 2019/947.</p>
-            <div class="table-wrap">
+            <p>La zone blanche est un segment de route de longueur L. L'appareil est placé à la verticale de son centre, à l'altitude h ; le véhicule le plus éloigné le voit sous l'angle de site θ. Trois environnements, trois angles optimaux d'après Al-Hourani, donc trois équations d'altitude, plafonnées à 120 m par le règlement européen 2019/947. Quand un appareil ne suffit plus, la zone est découpée et N = ⌈L / Couv(h*)⌉ appareils sont déployés. Choisissez l'environnement, allongez la zone : la scène recalcule tout.</p>
+          </div>
+          <div class="lab">
+            <div class="lab__controls">
+              <label class="lab__field">Environnement
+                <select id="cov-env">
+                  <option value="suburbain">Suburbain — θ* = 20,34°</option>
+                  <option value="urbain">Urbain — θ* = 42,44°</option>
+                  <option value="dense">Urbain dense — θ* = 54,62°</option>
+                </select>
+              </label>
+              <label class="lab__field">Longueur de la zone L
+                <span class="lab__range"><input type="range" id="cov-l" min="100" max="3000" step="10" value="800"><output id="cov-l-out">800 m</output></span>
+              </label>
+              <dl class="lab__stats">
+                <div><dt>Altitude h*</dt><dd id="cov-h">120 m</dd></div>
+                <div><dt>Couverture par appareil</dt><dd id="cov-c">647 m</dd></div>
+                <div><dt>Appareils N</dt><dd id="cov-n">2</dd></div>
+              </dl>
+              <p class="lab__formula" id="cov-formula">h* = min(120 m, 400 × 0,371) = 120 m</p>
+            </div>
+            <div class="lab__scene" id="cov-scene" role="img" aria-label="Scène animée : drones-relais au-dessus d'une zone blanche, avec leur altitude et leur couverture au sol"></div>
+          </div>
+          <div class="table-wrap">
             <table class="table">
               <thead>
                 <tr><th>Environnement</th><th>θ*</th><th>h*</th><th>Couverture à 120 m</th></tr>
@@ -101,54 +174,43 @@
                 <tr><td>Urbain dense</td><td>54,62°</td><td>min(120 m, L/1,42)</td><td>170 m</td></tr>
               </tbody>
             </table>
-            </div>
-            <p>Nombre d'appareils : N = ⌈L / Couv(h*)⌉. Quais Rive Droite (500 m) : 1 ; Rocade A630 Nord (800 m) : 2 ; Corridor A63 Sud (2 500 m) : 4. La portée radio retenue, D<sub>MAX</sub> = 500 m, n'est jamais limitante : c'est l'angle qui commande.</p>
           </div>
-          <div class="detail__figs detail__figs--2">
-            <figure class="fig fig--doc">
-              <img src="assets/img/geometrie-couverture.png" alt="Modélisation géométrique : vue de profil avec la hauteur h, la distance d3D et l'angle θ ; vue de dessus avec le disque couvert et la corde utile">
-              <figcaption>Vue de profil et vue de dessus : seule la corde portée par l'axe routier est utile.</figcaption>
-            </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/dimensionnement.png" alt="Couverture par appareil et nombre d'appareils en fonction de la longueur de la zone, en environnement suburbain">
-              <figcaption>Jusqu'à L₀ = 647 m, l'angle commande ; au-delà, le plafond réglementaire fige la couverture.</figcaption>
-            </figure>
-          </div>
+          <p class="detail__after">Sur les zones étudiées : Quais Rive Droite (500 m) : 1 appareil ; Rocade A630 Nord (800 m) : 2 ; Corridor A63 Sud (2 500 m) : 4. La portée radio retenue, D<sub>MAX</sub> = 500 m, n'est jamais limitante : c'est l'angle qui commande.</p>
         </div>
 
+        <!-- 2. Coordination : scène animée générée -->
         <div class="detail">
           <div class="detail__text">
             <h3>Coordonner plusieurs appareils</h3>
-            <p>Deux situations distinctes. Zone trop longue : découpage en segments égaux à la couverture d'un appareil, une position cible au centre de chacun, et affectation globale par l'algorithme hongrois au coût énergétique minimal (sur trois appareils, de 4 400 m à 400 m de trajet cumulé, soit 90,9 % de transit en moins). Mission trop longue : une relève anticipée par trois seuils ordonnés, alerte, transfert, retour ; le remplaçant est en position avant que le premier ne parte.</p>
+            <p>Deux situations distinctes. Zone trop longue : découpage en segments égaux à la couverture d'un appareil, une position cible au centre de chacun, et affectation globale par l'algorithme hongrois au coût énergétique minimal (sur trois appareils, de 4 400 m à 400 m de trajet cumulé, soit 90,9 % de transit en moins). Mission trop longue : une relève anticipée par trois seuils ordonnés, alerte, transfert, retour. Le remplaçant est en position avant que le premier ne parte : la couverture n'est jamais interrompue.</p>
           </div>
-          <div class="detail__figs">
-            <figure class="fig fig--doc">
-              <img src="assets/img/releve.png" alt="Charge de deux appareils au fil du temps : le second décolle avant que le premier n'atteigne son seuil de retour">
-              <figcaption>Relève sur une mission longue : la couverture n'est jamais interrompue.</figcaption>
-            </figure>
-          </div>
+          <div class="lab__scene lab__scene--tall" id="relay-scene" role="img" aria-label="Scène animée : un second drone décolle avant que le premier n'atteigne son seuil de retour, la couverture reste continue"></div>
         </div>
 
+        <!-- 3. L'OTI -->
         <div class="detail detail--stack">
           <div class="detail__text">
             <h3>L'indice de confiance opérationnelle</h3>
-            <p class="equation">OTI = [ w₁(m)·E + w₂(m)·P + w₃(m)·H + w₄(m)·C ] × f(E × P)</p>
-            <p class="equation equation--small">f(x) = 1 / (1 + e<sup>−k(x − c)</sup>), avec c = 0,15 et k = 25</p>
-            <p>Quatre dimensions normalisées entre 0 et 1 : énergie (E), état physique (P), historique de missions (H), comportement en vol (C). Les poids dépendent du type de mission détecté et sont appris sur les données. Le facteur de sécurité rend l'énergie et l'état physique non compensables : sous E × P = 0,15, le score s'effondre, quel que soit le reste. En aval, un indice sous 0,40 est signalé non recommandé. Contre le bruit des capteurs, une hystérésis à double seuil (alerte à 0,15, levée à 0,18) et un lissage temporel ramènent quarante basculements d'état à onze.</p>
+            <div class="math">
+              <p class="math__line">OTI = [ w<sub>1</sub>(m)·E + w<sub>2</sub>(m)·P + w<sub>3</sub>(m)·H + w<sub>4</sub>(m)·C ] × f(E × P)</p>
+              <p class="math__line math__line--small">f(x) = <span class="frac"><span>1</span><span>1 + e<sup>−k (x − c)</sup></span></span> <span class="math__note">avec c = 0,15 et k = 25</span></p>
+            </div>
+            <p>Quatre dimensions normalisées entre 0 et 1 : énergie (E), état physique (P), historique de missions (H), comportement en vol (C). Les poids dépendent du type de mission détecté et sont appris sur les données. Le facteur de sécurité rend l'énergie et l'état physique non compensables : sous E × P = 0,15, le score s'effondre, quel que soit le reste ; au-dessus de 0,30, il est neutre. En aval, un indice sous 0,40 est signalé non recommandé. Contre le bruit des capteurs, une hystérésis à double seuil (alerte à 0,15, levée à 0,18) et un lissage temporel ramènent quarante basculements d'état à onze.</p>
           </div>
           <div class="detail__figs detail__figs--2">
-            <figure class="fig fig--doc">
-              <img src="assets/img/facteur-securite.png" alt="Courbe du facteur de sécurité en fonction de E × P : effondrement sous c = 0,15, neutre au-dessus de 0,30">
-              <figcaption>Le facteur de sécurité : neutre au-dessus de 0,30, effondrement sous 0,15.</figcaption>
+            <figure class="fig fig--gen">
+              <div class="lab__scene" id="sigmoid-fig"></div>
+              <div class="lab__slider"><label>E × P <input type="range" id="sig-x" min="0" max="100" step="1" value="15"></label><output id="sig-out">f(0,15) = 0,50</output></div>
+              <figcaption>Le facteur de sécurité : effondrement sous 0,15, neutre au-dessus de 0,30.</figcaption>
             </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/hysteresis.png" alt="Trois courbes : seuil unique avec quarante basculements, hystérésis à double seuil avec onze, lissage temporel">
-              <figcaption>Stabilisation face au bruit de mesure : seuil unique, hystérésis, lissage.</figcaption>
+            <figure class="fig fig--gen">
+              <div class="lab__scene" id="hyst-fig"></div>
+              <figcaption id="hyst-caption">Même signal bruité autour du seuil : seuil unique contre hystérésis à double seuil.</figcaption>
             </figure>
           </div>
           <div class="equations">
             <p><span class="equations__label">Critique</span> OTI = [ 0,115·E + 0,127·P + <strong>0,643·H</strong> + 0,114·C ] × f(E × P)</p>
-            <p><span class="equations__label">Longue</span> OTI = [ <strong>0,508·E</strong> + 0,165·P + 0,165·H + 0,163·C ] × f(E × P)</p>
+            <p><span class="equations__label">Longue durée</span> OTI = [ <strong>0,508·E</strong> + 0,165·P + 0,165·H + 0,163·C ] × f(E × P)</p>
             <p><span class="equations__label">Essaim</span> OTI = [ 0,129·E + 0,145·P + 0,153·H + <strong>0,573·C</strong> ] × f(E × P)</p>
             <p><span class="equations__label">Difficile</span> OTI = [ 0,146·E + <strong>0,543·P</strong> + 0,160·H + 0,151·C ] × f(E × P)</p>
           </div>
@@ -177,7 +239,7 @@
             <div class="sim__result" aria-live="polite">
               <p class="sim__label">Score OTI</p>
               <p class="sim__score" id="sim-score">0,82</p>
-              <p class="sim__verdict sim__verdict--ok" id="sim-verdict">Recommandé</p>
+              <p class="sim__verdict sim__verdict--ok" id="sim-verdict">Éligible</p>
               <p class="sim__factor" id="sim-factor">Facteur de sécurité : 1,00</p>
               <p class="sim__factor" id="sim-dominant">Dimension dominante : historique (0,64)</p>
             </div>
@@ -185,60 +247,15 @@
           <p class="sim__note">Poids appris par la forêt aléatoire pour chaque mission ; seuil de non-recommandation à 0,40, comme dans le mémoire.</p>
         </div>
 
-        <div class="detail detail--stack">
-          <div class="detail__text">
-            <h3>Des données réelles, pas une boucle</h3>
-            <p>Première tentative sur des missions simulées : d'excellents scores, mais circulaires, le modèle retrouvait la règle qu'on lui avait donnée. Tout a été repris selon deux principes : ancrer chaque dimension sur des mesures que je n'ai pas produites, et définir l'échec d'une mission par sa physique, jamais par l'indice. Énergie : NASA Battery Dataset. État physique : DronePropA (130 vols, défauts d'hélice). Comportement : RflyMAD (5 629 vols). Historique : construit par le journal de missions. 2 000 profils par type de mission, 8 000 au total. Les poids sont les importances normalisées d'une forêt aléatoire entraînée à prédire l'issue des missions.</p>
-          </div>
-          <div class="detail__figs">
-            <figure class="fig fig--doc">
-              <img src="assets/img/poids-appris.png" alt="Poids appris par dimension pour chacun des quatre types de mission">
-              <figcaption>Une dominante par mission : historique (0,643), énergie (0,508), comportement (0,573), état physique (0,543).</figcaption>
-            </figure>
-          </div>
-          <div class="detail__figs detail__figs--2">
-            <figure class="fig fig--doc">
-              <img src="assets/img/ancrage-extremes.png" alt="Ancrage sur les cas extrêmes : sélection des cas d'apprentissage et effet sur la mission critique">
-              <figcaption>Ancrage sur les cas extrêmes : le poids dominant passe de 0,635 à 0,768, le R² de 0,485 à 0,509 ; la dominante ne change pas.</figcaption>
-            </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/stress-test.png" alt="Test de robustesse : un appareil en parfait état instantané mais à l'historique dégradé est retenu en mission standard et écarté en mission critique">
-              <figcaption>Appareil parfait sur l'instant, historique à 0,10 : 0,712 en mission standard, 0,372 en mission critique.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="detail detail--stack">
+        <!-- 5. Validation : court -->
+        <div class="detail detail--stack detail--short">
           <div class="detail__text">
             <h3>Ce que la validation établit</h3>
-            <p>Monte-Carlo : 50 ré-entraînements par mission sur des données régénérées, 200 au total ; la dominante attendue ressort dans 100 % des cas, avec un écart-type inférieur à 0,014. Trois modèles comparés : Random Forest (R² 0,386, F-score 0,782, 4 dominantes sur 4), XGBoost (0,351, 0,760, 4/4), LightGBM (0,341, 0,762, 3/4). Les écarts sont modérés ; la forêt aléatoire est retenue pour sa précision, sa stabilité sur un jeu de taille modeste et son interprétabilité. Sous SUMO, sur la Rocade A630 (800 m, 40 véhicules) : à 45 m d'altitude, 30,1 % des véhicules connectés ; à h* = 120 m, 80,3 %, contre 80,9 % prédits par le modèle ; avec deux appareils, comme le prescrit la formule, 100 % ; un troisième n'apporte rien.</p>
-          </div>
-          <div class="detail__figs detail__figs--2">
-            <figure class="fig fig--doc">
-              <img src="assets/img/montecarlo.png" alt="Validation Monte-Carlo : dominante retrouvée 50 fois sur 50 par mission, et poids dominant moyen avec écart-type">
-              <figcaption>Monte-Carlo : 50/50 pour chaque mission, écart-type ≤ 0,014.</figcaption>
-            </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/comparaison-modeles.png" alt="Tableau comparatif des trois modèles : R², MAE, F-score et dominantes retrouvées">
-              <figcaption>Random Forest, XGBoost, LightGBM : moyennes sur les quatre missions.</figcaption>
-            </figure>
-          </div>
-          <div class="detail__figs detail__figs--3">
-            <figure class="fig fig--doc">
-              <img src="assets/img/sumo-altitude.png" alt="Sortie de la simulation SUMO : 30,1 % de véhicules connectés à 45 m, 80,3 % à 120 m">
-              <figcaption>SUMO : altitude arbitraire contre altitude optimale, +50,2 points.</figcaption>
-            </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/sumo-gui.png" alt="SUMO-GUI : deux appareils sur la Rocade A630, bandes de couverture continues, tous les véhicules connectés">
-              <figcaption>SUMO-GUI : deux appareils, couverture continue d'un bout à l'autre.</figcaption>
-            </figure>
-            <figure class="fig fig--doc">
-              <img src="assets/img/sumo-nombre.png" alt="Sortie de la simulation SUMO : un appareil 80,3 %, deux appareils 100 %, trois appareils 100 %">
-              <figcaption>Dimensionnement : la formule donne exactement le nombre qui suffit.</figcaption>
-            </figure>
+            <p>Sur 50 ré-entraînements par mission, la dimension dominante attendue ressort dans 100 % des cas. Parmi trois modèles comparés, la forêt aléatoire est retenue (R² 0,386, quatre dominantes sur quatre). Sous SUMO, sur la Rocade A630 : 30,1 % des véhicules connectés à altitude arbitraire, 80,3 % à l'altitude calculée, 100 % avec les deux appareils que prescrit la formule.</p>
           </div>
         </div>
 
+        <!-- 6. Algorithme -->
         <div class="detail">
           <div class="detail__text">
             <h3>L'algorithme de sélection</h3>
@@ -252,6 +269,7 @@
           </div>
         </div>
 
+        <!-- 7. Plateforme -->
         <div class="detail detail--stack">
           <div class="detail__text">
             <h3>La plateforme</h3>
@@ -263,11 +281,6 @@
             <a class="btn" href="assets/docs/memoire-eya-adouni.pdf">Mémoire de master (PDF)</a>
           </p>
         </div>
-
-        <aside class="note">
-          <h3>Ce que ce travail ne prétend pas</h3>
-          <p>Les appareils sont simulés. Les profils sont générés, calibrés sur des plages de mesures réelles pour trois dimensions sur quatre, sans garantie sur les corrélations entre dimensions. L'historique n'est ancré sur aucune mesure. L'étiquetage repose sur un modèle de défaillance formalisé par mes soins. Le modèle de propagation est celui de l'espace libre. Ces cinq limites sont documentées dans le mémoire, avec les perspectives qu'elles ouvrent : réapprendre les poids sur des données d'exploitation, brancher une télémétrie réelle, ajouter une dimension environnementale.</p>
-        </aside>
 
         <dl class="meta">
           <dt>Cadre</dt>
@@ -297,25 +310,377 @@
 
       <!-- ===================== PROJETS ===================== -->
       <section id="projets" class="section page-section">
-        <h2 class="section__title">Projets</h2>
-        <p class="placeholder">Cette page arrive dans la prochaine étape.</p>
+        <h2 class="section__title" data-i18n="projects.title">Projets</h2>
+        <p class="section__intro" data-i18n="projects.intro">Applications web menées de bout en bout, du cahier des charges au déploiement, en freelance ou en entreprise, ainsi que quelques travaux de design.</p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/gat-assurances.jpg" alt="Plateforme de gestion de clients pour GAT Assurances">
+              <figcaption hidden>Plateforme de gestion de clients — GAT Assurances</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Plateforme web · GAT Assurances</span>
+              <h3>Gestion de clients pour les agents d'assurance</h3>
+              <p>Plateforme interne développée pour les agents de GAT Assurances : centraliser les dossiers clients, suivre les contrats et les échéances, et remplacer une organisation jusque-là dispersée entre fichiers et échanges manuels.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/alloprof.jpg" alt="Alloprof, réseau social éducatif">
+              <figcaption hidden>Alloprof — Educational World</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Application MERN · Juin 2024</span>
+              <h3>Alloprof — Educational World</h3>
+              <p>Réseau social éducatif qui connecte élèves, enseignants et établissements, avec un contrôle parental intégré pour les mineurs. Meilleur projet de fin d'études 2024, distingué par le ministère.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/jobini.jpg" alt="Jobini, plateforme de recrutement">
+              <figcaption hidden>Jobini — Find your Job</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Application PHP · Février 2023</span>
+              <h3>Jobini — Find your Job</h3>
+              <p>Plateforme dédiée aux recruteurs et aux chercheurs d'emploi ou de stage, développée pendant un stage à Cyber Parc Djerba.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/franchise-restaurant.jpg" alt="Franchise Restaurant, site vitrine">
+              <figcaption hidden>Franchise Restaurant</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">WordPress · Février 2023</span>
+              <h3>Franchise Restaurant</h3>
+              <p>Site vitrine présentant des plats emblématiques de différentes cultures à travers le monde, développé pendant un stage chez T&amp;M Consulting.</p>
+              <a class="btn" href="https://restauration-franchise.com/" target="_blank" rel="noopener">Voir le site</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/logo-creation.jpg" alt="Créations de logos">
+              <figcaption hidden>Création de logos</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Design graphique</span>
+              <h3>Création de logos</h3>
+              <p>Conception de logos et d'identités visuelles pour plusieurs marques.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/affiches-evenements.jpg" alt="Affiches d'événements">
+              <figcaption hidden>Affiches d'événements</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Design graphique</span>
+              <h3>Affiches d'événements</h3>
+              <p>Conception de visuels sur mesure pour des marques, festivals et événements spéciaux, de l'idée à la maquette finale.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/projets/code-and-cosmos.jpg" alt="Code and Cosmos, astronomie">
+              <figcaption hidden>Code &amp; Cosmos</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Article · passion personnelle</span>
+              <h3>Code &amp; Cosmos</h3>
+              <p>Au-delà du code, une passion pour les étoiles explorée à travers plusieurs petits projets techniques liés à l'astronomie.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- ===================== PARCOURS ===================== -->
-      <section id="parcours" class="section page-section">
-        <h2 class="section__title">Parcours</h2>
-        <p class="placeholder">Cette page arrive dans la prochaine étape.</p>
+      <section id="certificats" class="section page-section">
+        <h2 class="section__title" data-i18n="certificates.title">Certificats</h2>
+        <p class="section__intro" data-i18n="certificates.intro">Certifications, hackathons et engagement associatif, en complément du parcours académique et de la recherche.</p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/nasa-open-science.jpg" alt="NASA Open Science 101">
+              <figcaption hidden>NASA Open Science 101</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">NASA · Recherche</span>
+              <h3>NASA Open Science 101</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/cisco-cybersecurity.jpg" alt="Cisco Networking Academy — Introduction to Cybersecurity">
+              <figcaption hidden>Cisco Networking Academy — Introduction to Cybersecurity</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Cisco Networking Academy</span>
+              <h3>Introduction to Cybersecurity</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/fortinet-nse1.jpg" alt="Fortinet NSE 1 — Network Security Associate">
+              <figcaption hidden>Fortinet NSE 1 — Network Security Associate</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Fortinet Training Institute</span>
+              <h3>NSE 1 — Network Security Associate</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/kaggle-ml.jpg" alt="Kaggle — Intro to Machine Learning">
+              <figcaption hidden>Kaggle — Intro to Machine Learning</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Kaggle</span>
+              <h3>Intro to Machine Learning</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/innovation-camp-2023.jpg" alt="Innovation Camp 2023 — InJaz Tunisia">
+              <figcaption hidden>Innovation Camp 2023 — InJaz Tunisia</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Formation · InJaz Tunisia · 25/10/2023</span>
+              <h3>Innovation Camp 2023</h3>
+              <p>Certificat de participation au programme Innovation Camp.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/hackathon-entrepreneurial.jpg" alt="Hackathon Entrepreneurial — SANAD CEED / HILFSWERK">
+              <figcaption hidden>Hackathon Entrepreneurial — SANAD CEED / HILFSWERK</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Hackathon · SANAD CEED / HILFSWERK · 13/11/2022</span>
+              <h3>Hackathon Entrepreneurial — 2ᵉ place</h3>
+              <p>Certificat de participation au Hackathon Entrepreneurial, 2ᵉ place.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/ambassadrice-4c.jpg" alt="Ambassadrice 4C">
+              <figcaption hidden>Ambassadrice 4C</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Activité · 4C · 2022</span>
+              <h3>Ambassadrice 4C</h3>
+              <p>Ambassadrice au centre de carrière et de certification des compétences (4C), année universitaire 2022.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/hackathon-odd.jpg" alt="Hackathon ODD">
+              <figcaption hidden>Hackathon ODD</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Hackathon · Polytech INTL · 3ᵉ place</span>
+              <h3>Hackathon ODD</h3>
+              <p>Certificat de participation au Hackathon ODD, 3ᵉ place, sous la supervision du groupe Polytech INTL (France).</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/atelier-entretien.jpg" alt="Atelier entretien d'embauche">
+              <figcaption hidden>Atelier entretien d'embauche</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Formation · ISET Djerba / 4C · 30/05/2022</span>
+              <h3>Atelier entretien d'embauche</h3>
+              <p>Certificat de participation à l'atelier d'entretien d'embauche à l'ISET Djerba, avec 4C.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/innovation-camp-2021.jpg" alt="Innovation Camp 2021 — InJaz Tunisia">
+              <figcaption hidden>Innovation Camp 2021 — InJaz Tunisia</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Formation · InJaz Tunisia · 03/11/2021</span>
+              <h3>Innovation Camp 2021</h3>
+              <p>Certificat de participation au programme Innovation Camp 2021.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/innovation-camp-2022.jpg" alt="Innovation Camp 2022 — InJaz Tunisia">
+              <figcaption hidden>Innovation Camp 2022 — InJaz Tunisia</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Formation · InJaz Tunisia · 08/05/2022</span>
+              <h3>Innovation Camp 2022</h3>
+              <p>Certificat de participation au programme Innovation Camp 2022.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/hackathon-iot.jpg" alt="Hackathon IoT Weekend">
+              <figcaption hidden>Hackathon IoT Weekend</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">Hackathon · ISET Djerba · 08/10/2023</span>
+              <h3>Hackathon IoT Weekend</h3>
+              <p>Certificat de participation au Hackathon IoT à l'ISET Djerba.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/ieee-volunteering.jpg" alt="Bénévolat IEEE">
+              <figcaption hidden>Bénévolat IEEE</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">IEEE</span>
+              <h3>Bénévolat IEEE</h3>
+              <p>Bénévolat IEEE pour la mission de Secrétaire Générale de la branche étudiante.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/ieee-young-professionals.jpg" alt="IEEE Young Professionals">
+              <figcaption hidden>IEEE Young Professionals</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">IEEE</span>
+              <h3>IEEE Young Professionals</h3>
+              <p>Certificat d'adhésion IEEE Young Professionals.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/ieee-membership-2024.jpg" alt="Adhésion IEEE 2024">
+              <figcaption hidden>Adhésion IEEE 2024</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">IEEE · 2024</span>
+              <h3>Adhésion IEEE 2024</h3>
+              <p>Certificat d'adhésion IEEE, 2024.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="fig fig--crop">
+              <img src="assets/img/certificats/ieee-member.jpg" alt="Membre IEEE">
+              <figcaption hidden>Membre IEEE</figcaption>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__meta">IEEE</span>
+              <h3>Membre IEEE</h3>
+              <p>Certificat de membre IEEE.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- ===================== CONTACT ===================== -->
-      <section id="contact" class="section page-section">
-        <h2 class="section__title">Contact</h2>
-        <p class="placeholder">Cette page arrive dans la prochaine étape.</p>
+      <section id="experience" class="section page-section">
+        <h2 class="section__title" data-i18n="experience.title">Expérience</h2>
+        <p class="section__intro" data-i18n="experience.intro">Stages, activité professionnelle et recherche, du développement web à la gestion informatique en agence.</p>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/labri.png" alt="LaBRI">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.labri.period">Juin – Juillet 2026</span>
+              <h3 data-i18n="experience.labri.title">Stagiaire chercheuse — LaBRI / ENSEIRB-MATMECA</h3>
+              <p class="timeline__place" data-i18n="experience.labri.place">Bordeaux, France</p>
+              <p data-i18n="experience.labri.text">Stage de recherche financé par le LaBRI sur l'optimisation des communications V2X dans les zones blanches par une gestion intelligente du trafic de drones-relais. Conception d'un indice de confiance opérationnelle (OTI) appris par machine learning, intégré dans une plateforme complète de décision.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/mg-proxi.png" alt="Société Magasin Général — MG PROXI">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.mg.period">Juillet 2024</span>
+              <h3 data-i18n="experience.mg.title">Stagiaire opérations — Société Magasin Général (MG PROXI)</h3>
+              <p class="timeline__place" data-i18n="experience.mg.place">Elhamma, Gabès</p>
+              <p data-i18n="experience.mg.text">Immersion dans le fonctionnement d'un point de vente : réception de stock, caisse, parcours client et bases RH, pour comprendre le commerce de détail de l'intérieur.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/amitech.png" alt="Amitech Smart Solutions">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.amitech.period">Janvier – Juin 2024</span>
+              <h3 data-i18n="experience.amitech.title">Développeuse Full-Stack stagiaire — Amitech Smart Solutions</h3>
+              <p class="timeline__place" data-i18n="experience.amitech.place">À distance, France</p>
+              <p data-i18n="experience.amitech.text">Développement d'Alloprof, un réseau social éducatif qui connecte élèves, enseignants et établissements, avec contrôle parental pour les mineurs, en stack MERN. Meilleur projet de fin d'études 2024, distingué par le ministère.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/cyberparc.png" alt="Cyber Parc Djerba">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.cyberparc.period">Janvier – Février 2023</span>
+              <h3 data-i18n="experience.cyberparc.title">Développeuse Backend stagiaire — Cyber Parc Djerba</h3>
+              <p class="timeline__place" data-i18n="experience.cyberparc.place">Djerba, Tunisie</p>
+              <p data-i18n="experience.cyberparc.text">Développement de Jobini, une plateforme PHP/Laravel dédiée aux recruteurs et aux chercheurs d'emploi ou de stage, avec gestion des offres et des candidatures.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/gat-assurances.png" alt="GAT Assurances">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.gat.period">Depuis juillet 2022</span>
+              <h3 data-i18n="experience.gat.title">Agent informatique — GAT Assurances</h3>
+              <p class="timeline__place" data-i18n="experience.gat.place">Elhamma, Gabès</p>
+              <p data-i18n="experience.gat.text">Gestion des dossiers clients en ligne sur la plateforme de l'agence, résolution des incidents informatiques au quotidien (postes, réseau, logiciels), sauvegardes cloud et support technique à distance.</p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <img src="assets/img/experience/tm-consulting.png" alt="T&amp;M Consulting">
+            </div>
+            <div class="timeline__body">
+              <span class="timeline__period" data-i18n="experience.tm.period">Janvier – Février 2022</span>
+              <h3 data-i18n="experience.tm.title">Développeuse Web stagiaire — T&amp;M Consulting</h3>
+              <p class="timeline__place" data-i18n="experience.tm.place">Paris / Tunisie</p>
+              <p data-i18n="experience.tm.text">Développement du site vitrine Franchise Restaurant sous WordPress, présentant des plats emblématiques de différentes cultures à travers le monde.</p>
+            </div>
+          </li>
+        </ol>
       </section>
     </main>
 
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

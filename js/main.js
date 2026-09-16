@@ -274,3 +274,344 @@
     });
   }
 })();
+
+// =============================================================================
+// Scènes générées : couverture interactive, relève animée, figures de l'OTI
+// =============================================================================
+(function () {
+  "use strict";
+
+  var NS = "http://www.w3.org/2000/svg";
+  var COLOR = {
+    text: "#e9ecf5", muted: "#a3abc4", accent: "#f5b646", green: "#5dcaa5",
+    red: "#e24b4a", teal: "#5dcaa5", line: "rgba(233,236,245,0.18)", road: "#2b3452",
+    bar: "#5f6785", blue: "#85b7eb"
+  };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(tag, attrs, parent) {
+    var node = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (parent) { parent.appendChild(node); }
+    return node;
+  }
+
+  function label(parent, x, y, str, attrs) {
+    var base = { x: x, y: y, "font-family": "IBM Plex Sans, system-ui, sans-serif", "font-size": 12, fill: COLOR.muted };
+    Object.keys(attrs || {}).forEach(function (k) { base[k] = attrs[k]; });
+    var t = el("text", base, parent);
+    t.textContent = str;
+    return t;
+  }
+
+  function fr(n, d) { return n.toFixed(d).replace(".", ","); }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  function drone(parent, x, y, color, extraClass) {
+    var g = el("g", { class: "drone" + (extraClass ? " " + extraClass : ""), transform: "translate(" + x + " " + y + ")" }, parent);
+    el("line", { x1: -17, y1: -6, x2: 17, y2: -6, stroke: COLOR.text, "stroke-width": 2 }, g);
+    el("ellipse", { cx: -17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, g);
+    el("ellipse", { cx: 17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, g);
+    el("rect", { x: -8, y: -5, width: 16, height: 10, rx: 3, fill: COLOR.text }, g);
+    el("circle", { cx: 0, cy: 7, r: 2.4, fill: color }, g);
+    return g;
+  }
+
+  function car(parent, x, y, fill) {
+    var g = el("g", { transform: "translate(" + x + " " + y + ")" }, parent);
+    el("rect", { x: -8, y: -7, width: 16, height: 7, rx: 2, fill: fill }, g);
+    el("rect", { x: -4, y: -10, width: 8, height: 4, rx: 1.5, fill: fill, opacity: 0.8 }, g);
+    return g;
+  }
+
+  // --- 1. Couverture interactive : scène vivante --------------------------
+  var ENV = {
+    suburbain: { name: "suburbain", theta: 20.34, tan: 0.371 },
+    urbain: { name: "urbain", theta: 42.44, tan: 0.914 },
+    dense: { name: "urbain dense", theta: 54.62, tan: 1.409 }
+  };
+  var HMAX = 120;
+
+  var covScene = document.getElementById("cov-scene");
+  if (covScene) {
+    var envSelect = document.getElementById("cov-env");
+    var lengthSlider = document.getElementById("cov-l");
+    var lengthOut = document.getElementById("cov-l-out");
+    var hOut = document.getElementById("cov-h");
+    var couvOut = document.getElementById("cov-c");
+    var nOut = document.getElementById("cov-n");
+    var formulaOut = document.getElementById("cov-formula");
+
+    var envKey = envSelect ? envSelect.value : "suburbain";
+    var L = lengthSlider ? Number(lengthSlider.value) : 800;
+    var cars = [];
+    var t = 0;
+
+    var W = 720, H = 300, X0 = 40, X1 = 680, groundY = 232, vs = 150 / HMAX;
+    var covSvg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", preserveAspectRatio: "xMidYMid meet" }, covScene);
+
+    function compute() {
+      var e = ENV[envKey];
+      var h = Math.min(HMAX, (L / 2) * e.tan);
+      var couv = 2 * h / e.tan;
+      var N = Math.max(1, Math.ceil(L / couv - 1e-9));
+      return { e: e, h: h, couv: couv, N: N };
+    }
+
+    function positions(n) {
+      var list = [];
+      for (var i = 0; i < n; i++) { list.push(L * (i + 0.5) / n); }
+      return list;
+    }
+
+    // véhicules répartis sur la zone, chacun avec sa propre vitesse
+    function buildCars() {
+      cars = [];
+      var n = 14;
+      for (var k = 0; k < n; k++) {
+        cars.push({ x: (L * (k + 0.5) / n) + (Math.random() * 40 - 20), spd: 38 + Math.random() * 22 });
+      }
+    }
+
+    function frame() {
+      var r = compute();
+      var pos = positions(r.N);
+      var half = r.couv / 2;
+      var sx = (X1 - X0) / L;
+
+      if (!reduceMotion) {
+        cars.forEach(function (c) {
+          c.x += c.spd * 0.016 * 3;
+          if (c.x > L + 15) { c.x = -15; }
+        });
+      }
+
+      clear(covSvg);
+
+      // plafond réglementaire
+      var ceilY = groundY - HMAX * vs;
+      el("line", { x1: X0, y1: ceilY, x2: X1, y2: ceilY, stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "6 5", opacity: 0.6 }, covSvg);
+      label(covSvg, X1, ceilY - 6, "plafond réglementaire 120 m", { "text-anchor": "end", fill: COLOR.red, opacity: 0.85 });
+
+      // bandes de couverture au sol
+      pos.forEach(function (p) {
+        var a = Math.max(0, p - half), b = Math.min(L, p + half);
+        el("rect", { x: X0 + a * sx, y: groundY - 3, width: Math.max(0, (b - a) * sx), height: 6, fill: COLOR.green, opacity: 0.85, rx: 2 }, covSvg);
+      });
+
+      // route
+      el("rect", { x: X0, y: groundY - 3, width: X1 - X0, height: 12, rx: 3, fill: COLOR.road }, covSvg);
+
+      // cônes de couverture
+      pos.forEach(function (p) {
+        var x = X0 + p * sx, y = groundY - r.h * vs, hp = half * sx;
+        el("polygon", { points: x + "," + y + " " + (x - hp) + "," + groundY + " " + (x + hp) + "," + groundY, fill: COLOR.accent, "fill-opacity": 0.12, stroke: COLOR.accent, "stroke-opacity": 0.5, "stroke-width": 1 }, covSvg);
+      });
+
+      // véhicules : vert si couvert, rouge sinon
+      cars.forEach(function (c) {
+        if (c.x < 0 || c.x > L) { return; }
+        var covered = pos.some(function (p) { return Math.abs(c.x - p) <= half; });
+        var cx = X0 + c.x * sx;
+        el("rect", { x: cx - 5, y: groundY - 4, width: 10, height: 5, rx: 1.5, fill: covered ? COLOR.green : COLOR.red }, covSvg);
+      });
+
+      // drones : halo + noyau, léger flottement, cote d'altitude sur le premier
+      pos.forEach(function (p, i) {
+        var x = X0 + p * sx, y = groundY - r.h * vs + (reduceMotion ? 0 : Math.sin((t + i * 20) * 0.05) * 3);
+        el("circle", { cx: x, cy: y, r: 7, fill: COLOR.accent, opacity: 0.18 }, covSvg);
+        el("circle", { cx: x, cy: y, r: 3.5, fill: COLOR.accent }, covSvg);
+        if (i === 0) {
+          el("line", { x1: x, y1: y + 6, x2: x, y2: groundY - 4, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.7 }, covSvg);
+          label(covSvg, x + 8, (y + groundY) / 2, "h* = " + fr(r.h, 0) + " m", { fill: COLOR.blue, "font-weight": 500 });
+        }
+      });
+
+      // environnement et angle de site
+      label(covSvg, X0, 20, "Environnement " + r.e.name + "  ·  θ* = " + fr(r.e.theta, 2) + "°", { fill: COLOR.text, "font-weight": 500, "font-size": 12.5 });
+
+      // longueur de la zone
+      el("line", { x1: X0, y1: 262, x2: X1, y2: 262, stroke: COLOR.muted, "stroke-width": 1, opacity: 0.5 }, covSvg);
+      label(covSvg, (X0 + X1) / 2, 280, "zone blanche · L = " + L + " m · " + r.N + (r.N > 1 ? " appareils" : " appareil"), { "text-anchor": "middle", fill: COLOR.text });
+
+      // lectures chiffrées à côté de la scène
+      if (hOut) { hOut.textContent = fr(r.h, 0) + " m"; }
+      if (couvOut) { couvOut.textContent = fr(r.couv, 0) + " m"; }
+      if (nOut) { nOut.textContent = String(r.N); }
+      if (lengthOut) { lengthOut.textContent = L + " m"; }
+      if (formulaOut) {
+        var plafonne = r.h >= HMAX;
+        formulaOut.textContent = "h* = min(120 ; " + (L / 2) + " × " + fr(r.e.tan, 3) + ") = " + fr(r.h, 0) + " m" + (plafonne ? "  (plafonné)" : "") + "   ·   N = ⌈" + L + " / " + fr(r.couv, 0) + "⌉ = " + r.N;
+      }
+
+      t++;
+      if (!reduceMotion) { window.requestAnimationFrame(frame); }
+    }
+
+    if (envSelect) {
+      envSelect.addEventListener("change", function () { envKey = envSelect.value; if (reduceMotion) { frame(); } });
+    }
+    if (lengthSlider) {
+      lengthSlider.addEventListener("input", function () { L = Number(lengthSlider.value); buildCars(); if (reduceMotion) { frame(); } });
+    }
+
+    buildCars();
+    if (reduceMotion) { frame(); } else { window.requestAnimationFrame(frame); }
+  }
+
+    // --- 2. Coordination de plusieurs appareils -----------------------------
+  var relayScene = document.getElementById("relay-scene");
+  if (relayScene) {
+    var RX0 = 60, RX1 = 660, RGROUND = 580, RHOVER = 140;
+var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspectRatio: "xMidYMid meet" }, relayScene);
+
+    var N_DRONES = 3;
+    var dronePos = [];
+    for (var di = 0; di < N_DRONES; di++) { dronePos.push(RX0 + (RX1 - RX0) * (di + 0.5) / N_DRONES); }
+    var segmentW = (RX1 - RX0) / N_DRONES;
+
+    var carX = RX0 - 10;
+    var carSpeed = 2.1;
+
+    function relayFrame() {
+      if (!reduceMotion) {
+        carX += carSpeed;
+        if (carX > RX1 + 10) { carX = RX0 - 10; }
+      }
+
+      clear(relaySvg);
+
+      // route
+      el("rect", { x: RX0, y: RGROUND - 3, width: RX1 - RX0, height: 12, rx: 3, fill: COLOR.road }, relaySvg);
+
+      // cônes, segments de couverture et appareils
+      dronePos.forEach(function (x, i) {
+        var half = segmentW / 2;
+        el("polygon", { points: x + "," + RHOVER + " " + (x - half) + "," + RGROUND + " " + (x + half) + "," + RGROUND, fill: COLOR.accent, "fill-opacity": 0.1, stroke: COLOR.accent, "stroke-opacity": 0.4, "stroke-width": 1 }, relaySvg);
+        el("rect", { x: x - half, y: RGROUND - 3, width: segmentW, height: 6, fill: COLOR.green, opacity: 0.7, rx: 2 }, relaySvg);
+        el("circle", { cx: x, cy: RHOVER, r: 7, fill: COLOR.accent, opacity: 0.18 }, relaySvg);
+        el("circle", { cx: x, cy: RHOVER, r: 3.5, fill: COLOR.accent }, relaySvg);
+        label(relaySvg, x, RHOVER - 14, "appareil " + (i + 1), { "text-anchor": "middle", fill: COLOR.text, "font-size": 11 });
+      });
+
+      // véhicule
+      var activeIdx = Math.min(N_DRONES - 1, Math.max(0, Math.floor((carX - RX0) / segmentW)));
+      el("rect", { x: carX - 5, y: RGROUND - 4, width: 10, height: 5, rx: 1.5, fill: COLOR.green }, relaySvg);
+
+      // ligne de liaison véhicule → appareil actif
+      el("line", { x1: carX, y1: RGROUND - 4, x2: dronePos[activeIdx], y2: RHOVER, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.6 }, relaySvg);
+      label(relaySvg, RX0, 20, "Sous la couverture de l'appareil " + (activeIdx + 1), { fill: COLOR.text, "font-weight": 500 });
+
+      if (!reduceMotion) { window.requestAnimationFrame(relayFrame); }
+    }
+
+    if (reduceMotion) { relayFrame(); } else { window.requestAnimationFrame(relayFrame); }
+  }
+
+
+    
+  // --- 3. Facteur de sécurité ---------------------------------------------
+  var sigSvg = document.getElementById("sig-svg");
+  if (sigSvg) {
+    var PX0 = 44, PX1 = 344, PY0 = 18, PY1 = 168;
+    function sx(x) { return PX0 + x * (PX1 - PX0); }
+    function sy(y) { return PY1 - y * (PY1 - PY0); }
+    el("rect", { x: sx(0), y: PY0, width: sx(0.15) - sx(0), height: PY1 - PY0, fill: COLOR.red, "fill-opacity": 0.12 }, sigSvg);
+    [0, 0.5, 1].forEach(function (v) {
+      el("line", { x1: PX0, y1: sy(v), x2: PX1, y2: sy(v), stroke: COLOR.line, "stroke-width": 1 }, sigSvg);
+      label(sigSvg, PX0 - 6, sy(v) + 4, fr(v, 1), { "text-anchor": "end", "font-size": 11 });
+    });
+    [0, 0.15, 0.3, 0.5, 0.75, 1].forEach(function (v) {
+      label(sigSvg, sx(v), PY1 + 16, fr(v, 2).replace(",00", "").replace(/,(\d)0$/, ",$1"), { "text-anchor": "middle", "font-size": 11 });
+    });
+    el("line", { x1: PX0, y1: PY1, x2: PX1, y2: PY1, stroke: COLOR.muted, "stroke-width": 1 }, sigSvg);
+    el("line", { x1: PX0, y1: PY0, x2: PX0, y2: PY1, stroke: COLOR.muted, "stroke-width": 1 }, sigSvg);
+    var d = "";
+    for (var i = 0; i <= 200; i++) {
+      var x = i / 200, y = 1 / (1 + Math.exp(-25 * (x - 0.15)));
+      d += (i === 0 ? "M" : "L") + sx(x).toFixed(1) + " " + sy(y).toFixed(1) + " ";
+    }
+    el("path", { d: d, fill: "none", stroke: COLOR.accent, "stroke-width": 2.5 }, sigSvg);
+    el("line", { x1: sx(0.15), y1: PY0, x2: sx(0.15), y2: PY1, stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "4 4" }, sigSvg);
+    el("circle", { cx: sx(0.15), cy: sy(0.5), r: 4, fill: COLOR.red }, sigSvg);
+    label(sigSvg, sx(0.15) + 8, sy(0.5) - 8, "c = 0,15 → f = 0,5", { fill: COLOR.red, "font-weight": 500 });
+    label(sigSvg, sx(0.07), sy(0.9), "effondrement", { "text-anchor": "middle", fill: COLOR.red, "font-size": 11 });
+    label(sigSvg, sx(0.65), sy(0.93) + 4, "f ≈ 1 : score inchangé", { "text-anchor": "middle", fill: COLOR.green, "font-size": 11 });
+    label(sigSvg, PX1, PY1 + 34, "E × P", { "text-anchor": "end", fill: COLOR.text });
+    label(sigSvg, PX0 + 4, PY0 + 4, "f", { fill: COLOR.text, "font-style": "italic" });
+  }
+
+  // --- 4. Hystérésis à double seuil --------------------------------------
+  var hysSvg = document.getElementById("hys-svg");
+  if (hysSvg) {
+    var HX0 = 44, HX1 = 344, HY0 = 14, HY1 = 112, VMIN = 0.11, VMAX = 0.22;
+    function hx(i, n) { return HX0 + i / (n - 1) * (HX1 - HX0); }
+    function hy(v) { return HY1 - (v - VMIN) / (VMAX - VMIN) * (HY1 - HY0); }
+    var seed = 7;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var n = 120, values = [];
+    for (var j = 0; j < n; j++) {
+      values.push(0.165 + 0.02 * Math.sin(j / 6.5) + 0.012 * (rnd() - 0.5) * 2 + 0.008 * Math.sin(j / 2.1));
+    }
+    var single = [], hyst = [], alert = false, flipsSingle = 0, flipsHyst = 0, prevSingle = null;
+    values.forEach(function (v) {
+      var s = v < 0.15;
+      if (prevSingle !== null && s !== prevSingle) { flipsSingle++; }
+      prevSingle = s; single.push(s);
+      var before = alert;
+      if (!alert && v < 0.15) { alert = true; }
+      else if (alert && v > 0.18) { alert = false; }
+      if (before !== alert) { flipsHyst++; }
+      hyst.push(alert);
+    });
+    el("line", { x1: HX0, y1: hy(0.15), x2: HX1, y2: hy(0.15), stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "4 4" }, hysSvg);
+    el("line", { x1: HX0, y1: hy(0.18), x2: HX1, y2: hy(0.18), stroke: COLOR.green, "stroke-width": 1, "stroke-dasharray": "4 4" }, hysSvg);
+    label(hysSvg, HX1, hy(0.15) + 12, "alerte à 0,15", { "text-anchor": "end", fill: COLOR.red, "font-size": 11 });
+    label(hysSvg, HX1, hy(0.18) - 5, "levée à 0,18", { "text-anchor": "end", fill: COLOR.green, "font-size": 11 });
+    var path = "";
+    values.forEach(function (v, i) { path += (i === 0 ? "M" : "L") + hx(i, n).toFixed(1) + " " + hy(v).toFixed(1) + " "; });
+    el("path", { d: path, fill: "none", stroke: COLOR.text, "stroke-width": 1.4, opacity: 0.9 }, hysSvg);
+    label(hysSvg, HX0, HY0 - 2, "E × P mesuré, bruité", { fill: COLOR.muted, "font-size": 11 });
+    function strip(y, states, title, flips) {
+      label(hysSvg, HX0, y - 4, title + " : " + flips + " basculements", { "font-size": 11, fill: COLOR.text });
+      el("rect", { x: HX0, y: y, width: HX1 - HX0, height: 10, rx: 2, fill: COLOR.green, "fill-opacity": 0.35 }, hysSvg);
+      var startI = null;
+      for (var i = 0; i <= states.length; i++) {
+        var on = i < states.length && states[i];
+        if (on && startI === null) { startI = i; }
+        if (!on && startI !== null) {
+          el("rect", { x: hx(startI, n), y: y, width: Math.max(1.5, hx(i - 1, n) - hx(startI, n) + 1.5), height: 10, rx: 1, fill: COLOR.red, "fill-opacity": 0.9 }, hysSvg);
+          startI = null;
+        }
+      }
+    }
+    strip(140, single, "Seuil unique", flipsSingle);
+    strip(178, hyst, "Hystérésis à double seuil", flipsHyst);
+    label(hysSvg, HX1, 200, "temps →", { "text-anchor": "end", "font-size": 11 });
+  }
+
+  // --- 5. Poids appris ----------------------------------------------------
+  var wSvg = document.getElementById("w-svg");
+  if (wSvg) {
+    var PANELS = [
+      { title: "Mission critique", w: [0.115, 0.127, 0.643, 0.114], dom: 2, note: "→ historique" },
+      { title: "Mission longue", w: [0.508, 0.165, 0.165, 0.163], dom: 0, note: "→ énergie" },
+      { title: "Mission essaim", w: [0.129, 0.145, 0.153, 0.573], dom: 3, note: "→ comportement" },
+      { title: "Conditions difficiles", w: [0.146, 0.543, 0.160, 0.151], dom: 1, note: "→ état physique" }
+    ];
+    var DIMS = ["E", "P", "H", "C"];
+    var panelW = 165, gap = 12, left = 24, top = 40, plotH = 130, baseY = top + plotH;
+    PANELS.forEach(function (p, pi) {
+      var x0 = left + pi * (panelW + gap);
+      label(wSvg, x0 + panelW / 2, 22, p.title, { "text-anchor": "middle", fill: COLOR.text, "font-weight": 500, "font-size": 12.5 });
+      el("line", { x1: x0, y1: baseY, x2: x0 + panelW, y2: baseY, stroke: COLOR.line }, wSvg);
+      p.w.forEach(function (v, di) {
+        var bw = 28, bx = x0 + 14 + di * 38, bh = v / 0.7 * plotH;
+        el("rect", { x: bx, y: baseY - bh, width: bw, height: bh, rx: 3, fill: di === p.dom ? COLOR.accent : COLOR.bar }, wSvg);
+        label(wSvg, bx + bw / 2, baseY - bh - 5, fr(v, 3), { "text-anchor": "middle", "font-size": 10.5, fill: di === p.dom ? COLOR.accent : COLOR.muted });
+        label(wSvg, bx + bw / 2, baseY + 15, DIMS[di], { "text-anchor": "middle", fill: COLOR.text, "font-size": 12 });
+      });
+      label(wSvg, x0 + panelW / 2, baseY + 36, p.note, { "text-anchor": "middle", fill: COLOR.accent, "font-size": 12, "font-weight": 500 });
+    });
+  }
+})();
