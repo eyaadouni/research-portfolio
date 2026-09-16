@@ -44,8 +44,13 @@
       }
     });
     if (scrollTop) { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }
-    var video = document.querySelector("#" + id + " video[autoplay]");
-    if (video && typeof video.play === "function") { video.play().catch(function () {}); }
+    document.querySelectorAll(".page-section video").forEach(function (v) {
+      if (v.closest(".page-section").id === id) {
+        if (typeof v.play === "function") { v.play().catch(function () {}); }
+      } else if (typeof v.pause === "function") {
+        v.pause();
+      }
+    });
   }
 
   navLinks.forEach(function (link) {

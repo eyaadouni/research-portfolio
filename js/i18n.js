@@ -225,8 +225,18 @@
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang-switch__btn"));
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
 
+  function loadArabicFont() {
+    if (document.getElementById("font-arabic")) { return; }
+    var link = document.createElement("link");
+    link.id = "font-arabic";
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600&display=swap";
+    document.head.appendChild(link);
+  }
+
   function applyLang(lang) {
     if (SUPPORTED.indexOf(lang) === -1) { lang = "fr"; }
+    if (lang === "ar") { loadArabicFont(); }
 
     nodes.forEach(function (node) {
       var key = node.getAttribute("data-i18n");
