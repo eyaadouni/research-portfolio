@@ -129,7 +129,7 @@
             <p data-i18n="research.intro.p3">Mémoire rendu en septembre 2026. Un article scientifique issu de ce travail est en cours de rédaction, pour publication après la soutenance.</p>
           </div>
           <figure class="intro__video">
-            <video muted loop playsinline preload="none" poster="assets/video/drone-couverture-poster.jpg" aria-label="Animation : un drone-relais projette un cône de couverture sur un véhicule">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/video/drone-couverture-poster.jpg" aria-label="Animation : un drone-relais projette un cône de couverture sur un véhicule">
               <source src="assets/video/drone-couverture.mp4" type="video/mp4">
             </video>
             <figcaption>Un drone-relais rétablit la couverture d'un véhicule.</figcaption>
@@ -179,12 +179,12 @@
         </div>
 
         <!-- 2. Coordination : scène animée générée -->
-        <div class="detail">
+        <div class="detail detail--stack">
           <div class="detail__text">
             <h3>Coordonner plusieurs appareils</h3>
             <p>Deux situations distinctes. Zone trop longue : découpage en segments égaux à la couverture d'un appareil, une position cible au centre de chacun, et affectation globale par l'algorithme hongrois au coût énergétique minimal (sur trois appareils, de 4 400 m à 400 m de trajet cumulé, soit 90,9 % de transit en moins). Mission trop longue : une relève anticipée par trois seuils ordonnés, alerte, transfert, retour. Le remplaçant est en position avant que le premier ne parte : la couverture n'est jamais interrompue.</p>
           </div>
-          <div class="lab__scene lab__scene--tall" id="relay-scene" role="img" aria-label="Scène animée : un second drone décolle avant que le premier n'atteigne son seuil de retour, la couverture reste continue"></div>
+          <div class="lab__scene lab__scene--tall" id="relay-scene" role="img" aria-label="Scène animée : un véhicule traverse une zone longue couverte par trois drones, la liaison passe d'un appareil au suivant sans interruption"></div>
         </div>
 
         <!-- 3. L'OTI -->
@@ -263,7 +263,7 @@
           </div>
           <div class="detail__figs">
             <figure class="fig fig--doc">
-              <img src="assets/img/algorithme-selection.png" alt="Diagramme de l'algorithme de sélection : contexte, filtrage, scoring, décision" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/algorithme-selection.png" alt="Diagramme de l'algorithme de sélection : contexte, filtrage, scoring, décision">
               <figcaption>Le filtrage précède le scoring ; les poids changent, l'algorithme ne change pas.</figcaption>
             </figure>
           </div>
@@ -295,7 +295,7 @@
 
         <dialog class="lightbox" id="lightbox" aria-label="Agrandissement">
           <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Fermer">×</button>
-          <div class="lightbox__media"><img id="lightbox-img" src="" alt=""><p class="lightbox__empty" id="lightbox-empty" hidden>Capture à venir</p></div>
+          <div class="lightbox__media"><img loading="lazy" decoding="async" id="lightbox-img" src="" alt=""><p class="lightbox__empty" id="lightbox-empty" hidden>Capture à venir</p></div>
           <div class="lightbox__text">
             <h4 id="lightbox-title"></h4>
             <p id="lightbox-desc"></p>
@@ -316,7 +316,7 @@
         <div class="projects-grid">
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/gat-assurances.jpg" alt="Plateforme de gestion de clients pour GAT Assurances" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/gat-assurances.jpg" alt="Plateforme de gestion de clients pour GAT Assurances">
               <figcaption hidden>Plateforme de gestion de clients — GAT Assurances</figcaption>
             </figure>
             <div class="project-card__body">
@@ -328,7 +328,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/alloprof.jpg" alt="Alloprof, réseau social éducatif" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/alloprof.jpg" alt="Alloprof, réseau social éducatif">
               <figcaption hidden>Alloprof — Educational World</figcaption>
             </figure>
             <div class="project-card__body">
@@ -340,7 +340,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/jobini.jpg" alt="Jobini, plateforme de recrutement" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/jobini.jpg" alt="Jobini, plateforme de recrutement">
               <figcaption hidden>Jobini — Find your Job</figcaption>
             </figure>
             <div class="project-card__body">
@@ -352,7 +352,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/franchise-restaurant.jpg" alt="Franchise Restaurant, site vitrine" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/franchise-restaurant.jpg" alt="Franchise Restaurant, site vitrine">
               <figcaption hidden>Franchise Restaurant</figcaption>
             </figure>
             <div class="project-card__body">
@@ -365,7 +365,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/logo-creation.jpg" alt="Créations de logos" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/logo-creation.jpg" alt="Créations de logos">
               <figcaption hidden>Création de logos</figcaption>
             </figure>
             <div class="project-card__body">
@@ -377,7 +377,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/affiches-evenements.jpg" alt="Affiches d'événements" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/affiches-evenements.jpg" alt="Affiches d'événements">
               <figcaption hidden>Affiches d'événements</figcaption>
             </figure>
             <div class="project-card__body">
@@ -389,7 +389,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/projets/code-and-cosmos.jpg" alt="Code and Cosmos, astronomie" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/projets/code-and-cosmos.jpg" alt="Code and Cosmos, astronomie">
               <figcaption hidden>Code &amp; Cosmos</figcaption>
             </figure>
             <div class="project-card__body">
@@ -409,7 +409,7 @@
         <div class="projects-grid">
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/nasa-open-science.jpg" alt="NASA Open Science 101" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/nasa-open-science.jpg" alt="NASA Open Science 101">
               <figcaption hidden>NASA Open Science 101</figcaption>
             </figure>
             <div class="project-card__body">
@@ -420,7 +420,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/cisco-cybersecurity.jpg" alt="Cisco Networking Academy — Introduction to Cybersecurity" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/cisco-cybersecurity.jpg" alt="Cisco Networking Academy — Introduction to Cybersecurity">
               <figcaption hidden>Cisco Networking Academy — Introduction to Cybersecurity</figcaption>
             </figure>
             <div class="project-card__body">
@@ -431,7 +431,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/fortinet-nse1.jpg" alt="Fortinet NSE 1 — Network Security Associate" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/fortinet-nse1.jpg" alt="Fortinet NSE 1 — Network Security Associate">
               <figcaption hidden>Fortinet NSE 1 — Network Security Associate</figcaption>
             </figure>
             <div class="project-card__body">
@@ -442,7 +442,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/kaggle-ml.jpg" alt="Kaggle — Intro to Machine Learning" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/kaggle-ml.jpg" alt="Kaggle — Intro to Machine Learning">
               <figcaption hidden>Kaggle — Intro to Machine Learning</figcaption>
             </figure>
             <div class="project-card__body">
@@ -453,7 +453,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/innovation-camp-2023.jpg" alt="Innovation Camp 2023 — InJaz Tunisia" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/innovation-camp-2023.jpg" alt="Innovation Camp 2023 — InJaz Tunisia">
               <figcaption hidden>Innovation Camp 2023 — InJaz Tunisia</figcaption>
             </figure>
             <div class="project-card__body">
@@ -465,7 +465,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/hackathon-entrepreneurial.jpg" alt="Hackathon Entrepreneurial — SANAD CEED / HILFSWERK" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/hackathon-entrepreneurial.jpg" alt="Hackathon Entrepreneurial — SANAD CEED / HILFSWERK">
               <figcaption hidden>Hackathon Entrepreneurial — SANAD CEED / HILFSWERK</figcaption>
             </figure>
             <div class="project-card__body">
@@ -477,7 +477,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/ambassadrice-4c.jpg" alt="Ambassadrice 4C" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/ambassadrice-4c.jpg" alt="Ambassadrice 4C">
               <figcaption hidden>Ambassadrice 4C</figcaption>
             </figure>
             <div class="project-card__body">
@@ -489,7 +489,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/hackathon-odd.jpg" alt="Hackathon ODD" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/hackathon-odd.jpg" alt="Hackathon ODD">
               <figcaption hidden>Hackathon ODD</figcaption>
             </figure>
             <div class="project-card__body">
@@ -501,7 +501,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/atelier-entretien.jpg" alt="Atelier entretien d'embauche" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/atelier-entretien.jpg" alt="Atelier entretien d'embauche">
               <figcaption hidden>Atelier entretien d'embauche</figcaption>
             </figure>
             <div class="project-card__body">
@@ -513,7 +513,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/innovation-camp-2021.jpg" alt="Innovation Camp 2021 — InJaz Tunisia" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/innovation-camp-2021.jpg" alt="Innovation Camp 2021 — InJaz Tunisia">
               <figcaption hidden>Innovation Camp 2021 — InJaz Tunisia</figcaption>
             </figure>
             <div class="project-card__body">
@@ -525,7 +525,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/innovation-camp-2022.jpg" alt="Innovation Camp 2022 — InJaz Tunisia" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/innovation-camp-2022.jpg" alt="Innovation Camp 2022 — InJaz Tunisia">
               <figcaption hidden>Innovation Camp 2022 — InJaz Tunisia</figcaption>
             </figure>
             <div class="project-card__body">
@@ -537,7 +537,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/hackathon-iot.jpg" alt="Hackathon IoT Weekend" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/hackathon-iot.jpg" alt="Hackathon IoT Weekend">
               <figcaption hidden>Hackathon IoT Weekend</figcaption>
             </figure>
             <div class="project-card__body">
@@ -549,7 +549,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/ieee-volunteering.jpg" alt="Bénévolat IEEE" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/ieee-volunteering.jpg" alt="Bénévolat IEEE">
               <figcaption hidden>Bénévolat IEEE</figcaption>
             </figure>
             <div class="project-card__body">
@@ -561,7 +561,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/ieee-young-professionals.jpg" alt="IEEE Young Professionals" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/ieee-young-professionals.jpg" alt="IEEE Young Professionals">
               <figcaption hidden>IEEE Young Professionals</figcaption>
             </figure>
             <div class="project-card__body">
@@ -573,7 +573,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/ieee-membership-2024.jpg" alt="Adhésion IEEE 2024" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/ieee-membership-2024.jpg" alt="Adhésion IEEE 2024">
               <figcaption hidden>Adhésion IEEE 2024</figcaption>
             </figure>
             <div class="project-card__body">
@@ -585,7 +585,7 @@
 
           <article class="project-card">
             <figure class="fig fig--crop">
-              <img src="assets/img/certificats/ieee-member.jpg" alt="Membre IEEE" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/certificats/ieee-member.jpg" alt="Membre IEEE">
               <figcaption hidden>Membre IEEE</figcaption>
             </figure>
             <div class="project-card__body">
@@ -605,7 +605,7 @@
         <ol class="timeline">
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/labri.png" alt="LaBRI" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/labri.png" alt="LaBRI">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.labri.period">Juin – Juillet 2026</span>
@@ -617,7 +617,7 @@
 
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/mg-proxi.png" alt="Société Magasin Général — MG PROXI" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/mg-proxi.png" alt="Société Magasin Général — MG PROXI">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.mg.period">Juillet 2024</span>
@@ -629,7 +629,7 @@
 
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/amitech.png" alt="Amitech Smart Solutions" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/amitech.png" alt="Amitech Smart Solutions">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.amitech.period">Janvier – Juin 2024</span>
@@ -641,7 +641,7 @@
 
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/cyberparc.png" alt="Cyber Parc Djerba" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/cyberparc.png" alt="Cyber Parc Djerba">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.cyberparc.period">Janvier – Février 2023</span>
@@ -653,7 +653,7 @@
 
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/gat-assurances.png" alt="GAT Assurances" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/gat-assurances.png" alt="GAT Assurances">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.gat.period">Depuis juillet 2022</span>
@@ -665,7 +665,7 @@
 
           <li class="timeline__item">
             <div class="timeline__logo">
-              <img src="assets/img/experience/tm-consulting.png" alt="T&amp;M Consulting" loading="lazy">
+              <img loading="lazy" decoding="async" src="assets/img/experience/tm-consulting.png" alt="T&amp;M Consulting">
             </div>
             <div class="timeline__body">
               <span class="timeline__period" data-i18n="experience.tm.period">Janvier – Février 2022</span>
@@ -680,7 +680,7 @@
 
   </div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -281,8 +281,10 @@
 })();
 
 // =============================================================================
-// Scènes générées : couverture interactive, coordination de plusieurs appareils,
-// figures de l'OTI
+// Scènes générées de la page Recherche : couverture interactive, coordination
+// de plusieurs appareils, facteur de sécurité, hystérésis.
+// Principe : chaque scène est construite une seule fois ; seuls les éléments
+// qui bougent sont mis à jour, et rien ne tourne quand la scène est invisible.
 // =============================================================================
 (function () {
   "use strict";
@@ -290,8 +292,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var COLOR = {
     text: "#e9ecf5", muted: "#a3abc4", accent: "#f5b646", green: "#5dcaa5",
-    red: "#e24b4a", teal: "#5dcaa5", line: "rgba(233,236,245,0.18)", road: "#2b3452",
-    bar: "#5f6785", blue: "#85b7eb"
+    red: "#e24b4a", line: "rgba(233,236,245,0.18)", road: "#2b3452", blue: "#85b7eb"
   };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -313,33 +314,57 @@
   function fr(n, d) { return n.toFixed(d).replace(".", ","); }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
 
-  // Un élément est visible s'il a un offsetParent (donc pas dans un onglet
-  // fermé en display:none) et si l'onglet du navigateur lui-même est actif.
-  function isVisible(node) {
-    return !document.hidden && !!node.offsetParent;
+  // Animations légères en CSS (flottement des drones, défilement des véhicules) :
+  // aucune image par seconde à calculer en JavaScript.
+  if (!document.getElementById("scenes-style")) {
+    var style = document.createElement("style");
+    style.id = "scenes-style";
+    style.textContent =
+      "@keyframes scene-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}" +
+      "@keyframes scene-drive{from{transform:translateX(-30px)}to{transform:translateX(670px)}}" +
+      ".scene-bob{animation:scene-bob 2.6s ease-in-out infinite}" +
+      ".scene-car{animation:scene-drive 9s linear infinite}" +
+      "@media (prefers-reduced-motion:reduce){.scene-bob,.scene-car{animation:none}}";
+    document.head.appendChild(style);
   }
 
-  function drone(parent, x, y, color, extraClass) {
-    var g = el("g", { class: "drone" + (extraClass ? " " + extraClass : ""), transform: "translate(" + x + " " + y + ")" }, parent);
-    el("line", { x1: -17, y1: -6, x2: 17, y2: -6, stroke: COLOR.text, "stroke-width": 2 }, g);
-    el("ellipse", { cx: -17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, g);
-    el("ellipse", { cx: 17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, g);
-    el("rect", { x: -8, y: -5, width: 16, height: 10, rx: 3, fill: COLOR.text }, g);
-    el("circle", { cx: 0, cy: 7, r: 2.4, fill: color }, g);
-    return g;
+  // Boucle d'animation qui ne tourne que si la scène est à l'écran et l'onglet actif.
+  function animate(node, step) {
+    if (reduceMotion) { step(0); return; }
+    var visible = false, running = false, last = null;
+    function loop(now) {
+      if (!visible || document.hidden) { running = false; last = null; return; }
+      if (last === null) { last = now; }
+      step((now - last) / 1000);
+      last = now;
+      window.requestAnimationFrame(loop);
+    }
+    function start() { if (!running) { running = true; window.requestAnimationFrame(loop); } }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) { start(); }
+      }).observe(node);
+    } else { visible = true; start(); }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) { start(); } });
+    step(0);
   }
 
-  function car(parent, x, y, fill) {
+  function droneIcon(parent, x, y, color) {
     var g = el("g", { transform: "translate(" + x + " " + y + ")" }, parent);
-    el("rect", { x: -8, y: -7, width: 16, height: 7, rx: 2, fill: fill }, g);
-    el("rect", { x: -4, y: -10, width: 8, height: 4, rx: 1.5, fill: fill, opacity: 0.8 }, g);
+    var inner = el("g", { "class": "scene-bob" }, g);
+    el("line", { x1: -17, y1: -6, x2: 17, y2: -6, stroke: COLOR.text, "stroke-width": 2 }, inner);
+    el("ellipse", { cx: -17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, inner);
+    el("ellipse", { cx: 17, cy: -7, rx: 7, ry: 2.2, fill: "none", stroke: COLOR.text, "stroke-width": 1.5 }, inner);
+    el("rect", { x: -8, y: -5, width: 16, height: 10, rx: 3, fill: COLOR.text }, inner);
+    el("circle", { cx: 0, cy: 7, r: 2.4, fill: color || COLOR.accent }, inner);
     return g;
   }
 
-  // --- 1. Couverture interactive : scène vivante --------------------------
+  // --- 1. Couverture interactive -----------------------------------------
   var ENV = {
     suburbain: { name: "suburbain", theta: 20.34, tan: 0.371 },
-    urbain: { name: "urbain", theta: 42.44, tan: 0.914 },
+    urbain: { name: "urbain", theta: 42.44, tan: 0.9125 },
     dense: { name: "urbain dense", theta: 54.62, tan: 1.409 }
   };
   var HMAX = 120;
@@ -348,243 +373,191 @@
   if (covScene) {
     var envSelect = document.getElementById("cov-env");
     var lengthSlider = document.getElementById("cov-l");
-    var lengthOut = document.getElementById("cov-l-out");
-    var hOut = document.getElementById("cov-h");
-    var couvOut = document.getElementById("cov-c");
-    var nOut = document.getElementById("cov-n");
-    var formulaOut = document.getElementById("cov-formula");
+    var outs = {
+      L: document.getElementById("cov-l-out"), h: document.getElementById("cov-h"),
+      c: document.getElementById("cov-c"), n: document.getElementById("cov-n"),
+      f: document.getElementById("cov-formula")
+    };
+    var W = 720, H = 300, X0 = 40, X1 = 680, GROUND = 232, VS = 150 / HMAX;
+    var covSvg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", preserveAspectRatio: "xMidYMid meet", role: "img" }, covScene);
 
-    var envKey = envSelect ? envSelect.value : "suburbain";
-    var L = lengthSlider ? Number(lengthSlider.value) : 800;
-    var cars = [];
-    var t = 0;
-
-    var W = 720, H = 300, X0 = 40, X1 = 680, groundY = 232, vs = 150 / HMAX;
-    var covSvg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", preserveAspectRatio: "xMidYMid meet" }, covScene);
-
-    function compute() {
-      var e = ENV[envKey];
+    function compute(L, e) {
       var h = Math.min(HMAX, (L / 2) * e.tan);
       var couv = 2 * h / e.tan;
       var N = Math.max(1, Math.ceil(L / couv - 1e-9));
-      return { e: e, h: h, couv: couv, N: N };
+      if (N === 1) { couv = L; }
+      var pos = [];
+      for (var i = 0; i < N; i++) { pos.push(N === 1 ? L / 2 : Math.min(couv / 2 + i * couv, L - couv / 2)); }
+      return { h: h, couv: couv, N: N, pos: pos };
     }
 
-    function positions(n) {
-      var list = [];
-      for (var i = 0; i < n; i++) { list.push(L * (i + 0.5) / n); }
-      return list;
-    }
-
-    // véhicules répartis sur la zone, chacun avec sa propre vitesse
-    function buildCars() {
-      cars = [];
-      var n = 14;
-      for (var k = 0; k < n; k++) {
-        cars.push({ x: (L * (k + 0.5) / n) + (Math.random() * 40 - 20), spd: 38 + Math.random() * 22 });
-      }
-    }
-
-    function frame() {
-      // Onglet Recherche pas affiché, ou navigateur en arrière-plan :
-      // on ne reconstruit rien, on se contente de revérifier un peu plus
-      // tard au lieu de tourner à 60 images/seconde pour rien.
-      if (!isVisible(covScene)) {
-        window.setTimeout(function () { if (!reduceMotion) { window.requestAnimationFrame(frame); } }, 400);
-        return;
-      }
-
-      var r = compute();
-      var pos = positions(r.N);
-      var half = r.couv / 2;
-      var sx = (X1 - X0) / L;
-
-      if (!reduceMotion) {
-        cars.forEach(function (c) {
-          c.x += c.spd * 0.016 * 3;
-          if (c.x > L + 15) { c.x = -15; }
-        });
-      }
+    function renderCoverage() {
+      var e = ENV[envSelect ? envSelect.value : "suburbain"];
+      var L = lengthSlider ? Number(lengthSlider.value) : 800;
+      var r = compute(L, e);
+      var sx = (X1 - X0) / L, half = r.couv / 2;
 
       clear(covSvg);
 
-      // plafond réglementaire
-      var ceilY = groundY - HMAX * vs;
+      var ceilY = GROUND - HMAX * VS;
       el("line", { x1: X0, y1: ceilY, x2: X1, y2: ceilY, stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "6 5", opacity: 0.6 }, covSvg);
       label(covSvg, X1, ceilY - 6, "plafond réglementaire 120 m", { "text-anchor": "end", fill: COLOR.red, opacity: 0.85 });
 
-      // bandes de couverture au sol
-      pos.forEach(function (p) {
+      r.pos.forEach(function (p) {
         var a = Math.max(0, p - half), b = Math.min(L, p + half);
-        el("rect", { x: X0 + a * sx, y: groundY - 3, width: Math.max(0, (b - a) * sx), height: 6, fill: COLOR.green, opacity: 0.85, rx: 2 }, covSvg);
+        el("rect", { x: X0 + a * sx, y: GROUND - 3, width: Math.max(0, (b - a) * sx), height: 6, fill: COLOR.green, opacity: 0.85, rx: 2 }, covSvg);
+      });
+      el("rect", { x: X0, y: GROUND - 3, width: X1 - X0, height: 12, rx: 3, fill: COLOR.road }, covSvg);
+
+      r.pos.forEach(function (p) {
+        var x = X0 + p * sx, y = GROUND - r.h * VS, hp = half * sx;
+        el("polygon", { points: x + "," + y + " " + (x - hp) + "," + GROUND + " " + (x + hp) + "," + GROUND, fill: COLOR.accent, "fill-opacity": 0.12, stroke: COLOR.accent, "stroke-opacity": 0.5, "stroke-width": 1 }, covSvg);
       });
 
-      // route
-      el("rect", { x: X0, y: groundY - 3, width: X1 - X0, height: 12, rx: 3, fill: COLOR.road }, covSvg);
-
-      // cônes de couverture
-      pos.forEach(function (p) {
-        var x = X0 + p * sx, y = groundY - r.h * vs, hp = half * sx;
-        el("polygon", { points: x + "," + y + " " + (x - hp) + "," + groundY + " " + (x + hp) + "," + groundY, fill: COLOR.accent, "fill-opacity": 0.12, stroke: COLOR.accent, "stroke-opacity": 0.5, "stroke-width": 1 }, covSvg);
+      // Véhicules : la zone est entièrement couverte par construction (N choisi
+      // pour cela), donc tous connectés ; le défilement est une animation CSS.
+      var clip = el("clipPath", { id: "cov-lane-clip" }, covSvg);
+      el("rect", { x: 0, y: -10, width: X1 - X0, height: 20 }, clip);
+      var lane = el("g", { transform: "translate(" + X0 + " " + (GROUND - 4) + ")", "clip-path": "url(#cov-lane-clip)" }, covSvg);
+      [0, 2.2, 4.6, 6.9].forEach(function (delay) {
+        var car = el("g", { "class": "scene-car", style: "animation-delay:-" + delay + "s" }, lane);
+        el("rect", { x: -5, y: 0, width: 10, height: 5, rx: 1.5, fill: COLOR.green }, car);
       });
 
-      // véhicules : vert si couvert, rouge sinon
-      cars.forEach(function (c) {
-        if (c.x < 0 || c.x > L) { return; }
-        var covered = pos.some(function (p) { return Math.abs(c.x - p) <= half; });
-        var cx = X0 + c.x * sx;
-        el("rect", { x: cx - 5, y: groundY - 4, width: 10, height: 5, rx: 1.5, fill: covered ? COLOR.green : COLOR.red }, covSvg);
-      });
-
-      // drones : halo + noyau, léger flottement, cote d'altitude sur le premier
-      pos.forEach(function (p, i) {
-        var x = X0 + p * sx, y = groundY - r.h * vs + (reduceMotion ? 0 : Math.sin((t + i * 20) * 0.05) * 3);
-        el("circle", { cx: x, cy: y, r: 7, fill: COLOR.accent, opacity: 0.18 }, covSvg);
-        el("circle", { cx: x, cy: y, r: 3.5, fill: COLOR.accent }, covSvg);
+      r.pos.forEach(function (p, i) {
+        var x = X0 + p * sx, y = GROUND - r.h * VS;
+        droneIcon(covSvg, x, y - 6);
         if (i === 0) {
-          el("line", { x1: x, y1: y + 6, x2: x, y2: groundY - 4, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.7 }, covSvg);
-          label(covSvg, x + 8, (y + groundY) / 2, "h* = " + fr(r.h, 0) + " m", { fill: COLOR.blue, "font-weight": 500 });
+          el("line", { x1: x, y1: y + 6, x2: x, y2: GROUND - 4, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.7 }, covSvg);
+          label(covSvg, x + 8, (y + GROUND) / 2, "h* = " + fr(r.h, 0) + " m", { fill: COLOR.blue, "font-weight": 500 });
         }
       });
 
-      // environnement et angle de site
-      label(covSvg, X0, 20, "Environnement " + r.e.name + "  ·  θ* = " + fr(r.e.theta, 2) + "°", { fill: COLOR.text, "font-weight": 500, "font-size": 12.5 });
-
-      // longueur de la zone
+      label(covSvg, X0, 20, "Environnement " + e.name + "  ·  θ* = " + fr(e.theta, 2) + "°", { fill: COLOR.text, "font-weight": 500, "font-size": 12.5 });
       el("line", { x1: X0, y1: 262, x2: X1, y2: 262, stroke: COLOR.muted, "stroke-width": 1, opacity: 0.5 }, covSvg);
       label(covSvg, (X0 + X1) / 2, 280, "zone blanche · L = " + L + " m · " + r.N + (r.N > 1 ? " appareils" : " appareil"), { "text-anchor": "middle", fill: COLOR.text });
 
-      // lectures chiffrées à côté de la scène
-      if (hOut) { hOut.textContent = fr(r.h, 0) + " m"; }
-      if (couvOut) { couvOut.textContent = fr(r.couv, 0) + " m"; }
-      if (nOut) { nOut.textContent = String(r.N); }
-      if (lengthOut) { lengthOut.textContent = L + " m"; }
-      if (formulaOut) {
-        var plafonne = r.h >= HMAX;
-        formulaOut.textContent = "h* = min(120 ; " + (L / 2) + " × " + fr(r.e.tan, 3) + ") = " + fr(r.h, 0) + " m" + (plafonne ? "  (plafonné)" : "") + "   ·   N = ⌈" + L + " / " + fr(r.couv, 0) + "⌉ = " + r.N;
+      if (outs.h) { outs.h.textContent = fr(r.h, 0) + " m"; }
+      if (outs.c) { outs.c.textContent = fr(r.couv, 0) + " m"; }
+      if (outs.n) { outs.n.textContent = String(r.N); }
+      if (outs.L) { outs.L.textContent = L + " m"; }
+      if (outs.f) {
+        outs.f.textContent = "h* = min(120 ; " + (L / 2) + " × " + fr(e.tan, 3) + ") = " + fr(r.h, 0) + " m" +
+          (r.h >= HMAX ? " (plafonné)" : "") + "   ·   N = ⌈" + L + " / " + fr(r.couv, 0) + "⌉ = " + r.N;
       }
-
-      t++;
-      if (!reduceMotion) { window.requestAnimationFrame(frame); }
     }
 
-    if (envSelect) {
-      envSelect.addEventListener("change", function () { envKey = envSelect.value; if (reduceMotion) { frame(); } });
-    }
-    if (lengthSlider) {
-      lengthSlider.addEventListener("input", function () { L = Number(lengthSlider.value); buildCars(); if (reduceMotion) { frame(); } });
-    }
-
-    buildCars();
-    if (reduceMotion) { frame(); } else { window.requestAnimationFrame(frame); }
+    if (envSelect) { envSelect.addEventListener("change", renderCoverage); }
+    if (lengthSlider) { lengthSlider.addEventListener("input", renderCoverage); }
+    renderCoverage();
   }
 
-  // --- 2. Coordination de plusieurs appareils -----------------------------
+  // --- 2. Coordination de plusieurs appareils : un véhicule traverse trois
+  //        segments couverts, la liaison passe d'un appareil au suivant ------
   var relayScene = document.getElementById("relay-scene");
   if (relayScene) {
-    var RX0 = 60, RX1 = 660, RGROUND = 580, RHOVER = 140;
-    var relaySvg = el("svg", { viewBox: "0 0 720 640", width: "100%", preserveAspectRatio: "xMidYMid meet" }, relayScene);
+    var RX0 = 60, RX1 = 660, RGROUND = 236, RHOVER = 96, N_DRONES = 3;
+    var relaySvg = el("svg", { viewBox: "0 0 720 290", width: "100%", preserveAspectRatio: "xMidYMid meet", role: "img" }, relayScene);
+    var segW = (RX1 - RX0) / N_DRONES;
+    var dronesX = [];
+    for (var di = 0; di < N_DRONES; di++) { dronesX.push(RX0 + segW * (di + 0.5)); }
 
-    var N_DRONES = 3;
-    var dronePos = [];
-    for (var di = 0; di < N_DRONES; di++) { dronePos.push(RX0 + (RX1 - RX0) * (di + 0.5) / N_DRONES); }
-    var segmentW = (RX1 - RX0) / N_DRONES;
+    el("rect", { x: RX0, y: RGROUND - 3, width: RX1 - RX0, height: 12, rx: 3, fill: COLOR.road }, relaySvg);
+    dronesX.forEach(function (x, i) {
+      el("polygon", { points: x + "," + RHOVER + " " + (x - segW / 2) + "," + RGROUND + " " + (x + segW / 2) + "," + RGROUND, fill: COLOR.accent, "fill-opacity": 0.1, stroke: COLOR.accent, "stroke-opacity": 0.4, "stroke-width": 1 }, relaySvg);
+      el("rect", { x: x - segW / 2, y: RGROUND - 3, width: segW, height: 6, fill: COLOR.green, opacity: 0.7, rx: 2 }, relaySvg);
+      droneIcon(relaySvg, x, RHOVER - 6);
+      label(relaySvg, x, RHOVER - 26, "appareil " + (i + 1), { "text-anchor": "middle", fill: COLOR.text, "font-size": 11 });
+    });
+    label(relaySvg, RX0, 262, "zone trop longue pour un seul appareil : trois segments, trois positions cibles, affectation par l'algorithme hongrois", { fill: COLOR.muted, "font-size": 10.5 });
+    var link = el("line", { x1: 0, y1: RGROUND - 4, x2: 0, y2: RHOVER, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.7 }, relaySvg);
+    var carRect = el("rect", { x: -5, y: RGROUND - 4, width: 10, height: 5, rx: 1.5, fill: COLOR.green }, relaySvg);
+    var status = label(relaySvg, RX0, 22, "", { fill: COLOR.text, "font-weight": 500 });
 
-    var carX = RX0 - 10;
-    var carSpeed = 2.1;
-
-    function relayFrame() {
-      // Même principe : rien à faire si l'onglet Recherche n'est pas ouvert.
-      if (!isVisible(relayScene)) {
-        window.setTimeout(function () { if (!reduceMotion) { window.requestAnimationFrame(relayFrame); } }, 400);
-        return;
+    var carX = RX0, active = -1;
+    animate(relayScene, function (dt) {
+      carX += 55 * dt;
+      if (carX > RX1 + 10) { carX = RX0 - 10; }
+      var idx = Math.min(N_DRONES - 1, Math.max(0, Math.floor((carX - RX0) / segW)));
+      carRect.setAttribute("x", carX - 5);
+      link.setAttribute("x1", carX);
+      link.setAttribute("x2", dronesX[idx]);
+      if (idx !== active) {
+        active = idx;
+        status.textContent = "Véhicule relié à l'appareil " + (idx + 1) + " · la couverture est continue d'un segment à l'autre";
       }
-
-      if (!reduceMotion) {
-        carX += carSpeed;
-        if (carX > RX1 + 10) { carX = RX0 - 10; }
-      }
-
-      clear(relaySvg);
-
-      // route
-      el("rect", { x: RX0, y: RGROUND - 3, width: RX1 - RX0, height: 12, rx: 3, fill: COLOR.road }, relaySvg);
-
-      // cônes, segments de couverture et appareils
-      dronePos.forEach(function (x, i) {
-        var half = segmentW / 2;
-        el("polygon", { points: x + "," + RHOVER + " " + (x - half) + "," + RGROUND + " " + (x + half) + "," + RGROUND, fill: COLOR.accent, "fill-opacity": 0.1, stroke: COLOR.accent, "stroke-opacity": 0.4, "stroke-width": 1 }, relaySvg);
-        el("rect", { x: x - half, y: RGROUND - 3, width: segmentW, height: 6, fill: COLOR.green, opacity: 0.7, rx: 2 }, relaySvg);
-        el("circle", { cx: x, cy: RHOVER, r: 7, fill: COLOR.accent, opacity: 0.18 }, relaySvg);
-        el("circle", { cx: x, cy: RHOVER, r: 3.5, fill: COLOR.accent }, relaySvg);
-        label(relaySvg, x, RHOVER - 14, "appareil " + (i + 1), { "text-anchor": "middle", fill: COLOR.text, "font-size": 11 });
-      });
-
-      // véhicule
-      var activeIdx = Math.min(N_DRONES - 1, Math.max(0, Math.floor((carX - RX0) / segmentW)));
-      el("rect", { x: carX - 5, y: RGROUND - 4, width: 10, height: 5, rx: 1.5, fill: COLOR.green }, relaySvg);
-
-      // ligne de liaison véhicule → appareil actif
-      el("line", { x1: carX, y1: RGROUND - 4, x2: dronePos[activeIdx], y2: RHOVER, stroke: COLOR.blue, "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.6 }, relaySvg);
-      label(relaySvg, RX0, 20, "Sous la couverture de l'appareil " + (activeIdx + 1), { fill: COLOR.text, "font-weight": 500 });
-
-      if (!reduceMotion) { window.requestAnimationFrame(relayFrame); }
-    }
-
-    if (reduceMotion) { relayFrame(); } else { window.requestAnimationFrame(relayFrame); }
+    });
   }
 
-  // --- 3. Facteur de sécurité ---------------------------------------------
-  var sigSvg = document.getElementById("sig-svg");
-  if (sigSvg) {
+  // --- 3. Facteur de sécurité (avec curseur) ------------------------------
+  var sigHost = document.getElementById("sigmoid-fig");
+  if (sigHost) {
+    var sigSvg = el("svg", { viewBox: "0 0 360 210", width: "100%", role: "img" }, sigHost);
     var PX0 = 44, PX1 = 344, PY0 = 18, PY1 = 168;
-    function sx(x) { return PX0 + x * (PX1 - PX0); }
-    function sy(y) { return PY1 - y * (PY1 - PY0); }
-    el("rect", { x: sx(0), y: PY0, width: sx(0.15) - sx(0), height: PY1 - PY0, fill: COLOR.red, "fill-opacity": 0.12 }, sigSvg);
+    var sx2 = function (x) { return PX0 + x * (PX1 - PX0); };
+    var sy2 = function (y) { return PY1 - y * (PY1 - PY0); };
+    var f = function (x) { return 1 / (1 + Math.exp(-25 * (x - 0.15))); };
+    el("rect", { x: sx2(0), y: PY0, width: sx2(0.15) - sx2(0), height: PY1 - PY0, fill: COLOR.red, "fill-opacity": 0.12 }, sigSvg);
+    el("rect", { x: sx2(0.3), y: PY0, width: sx2(1) - sx2(0.3), height: PY1 - PY0, fill: COLOR.green, "fill-opacity": 0.07 }, sigSvg);
     [0, 0.5, 1].forEach(function (v) {
-      el("line", { x1: PX0, y1: sy(v), x2: PX1, y2: sy(v), stroke: COLOR.line, "stroke-width": 1 }, sigSvg);
-      label(sigSvg, PX0 - 6, sy(v) + 4, fr(v, 1), { "text-anchor": "end", "font-size": 11 });
+      el("line", { x1: PX0, y1: sy2(v), x2: PX1, y2: sy2(v), stroke: COLOR.line, "stroke-width": 1 }, sigSvg);
+      label(sigSvg, PX0 - 6, sy2(v) + 4, fr(v, 1), { "text-anchor": "end", "font-size": 11 });
     });
     [0, 0.15, 0.3, 0.5, 0.75, 1].forEach(function (v) {
-      label(sigSvg, sx(v), PY1 + 16, fr(v, 2).replace(",00", "").replace(/,(\d)0$/, ",$1"), { "text-anchor": "middle", "font-size": 11 });
+      label(sigSvg, sx2(v), PY1 + 16, fr(v, 2).replace(",00", "").replace(/,(\d)0$/, ",$1"), { "text-anchor": "middle", "font-size": 11 });
     });
     el("line", { x1: PX0, y1: PY1, x2: PX1, y2: PY1, stroke: COLOR.muted, "stroke-width": 1 }, sigSvg);
     el("line", { x1: PX0, y1: PY0, x2: PX0, y2: PY1, stroke: COLOR.muted, "stroke-width": 1 }, sigSvg);
     var d = "";
     for (var i = 0; i <= 200; i++) {
-      var x = i / 200, y = 1 / (1 + Math.exp(-25 * (x - 0.15)));
-      d += (i === 0 ? "M" : "L") + sx(x).toFixed(1) + " " + sy(y).toFixed(1) + " ";
+      var xx = i / 200;
+      d += (i === 0 ? "M" : "L") + sx2(xx).toFixed(1) + " " + sy2(f(xx)).toFixed(1) + " ";
     }
     el("path", { d: d, fill: "none", stroke: COLOR.accent, "stroke-width": 2.5 }, sigSvg);
-    el("line", { x1: sx(0.15), y1: PY0, x2: sx(0.15), y2: PY1, stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "4 4" }, sigSvg);
-    el("circle", { cx: sx(0.15), cy: sy(0.5), r: 4, fill: COLOR.red }, sigSvg);
-    label(sigSvg, sx(0.15) + 8, sy(0.5) - 8, "c = 0,15 → f = 0,5", { fill: COLOR.red, "font-weight": 500 });
-    label(sigSvg, sx(0.07), sy(0.9), "effondrement", { "text-anchor": "middle", fill: COLOR.red, "font-size": 11 });
-    label(sigSvg, sx(0.65), sy(0.93) + 4, "f ≈ 1 : score inchangé", { "text-anchor": "middle", fill: COLOR.green, "font-size": 11 });
+    el("line", { x1: sx2(0.15), y1: PY0, x2: sx2(0.15), y2: PY1, stroke: COLOR.red, "stroke-width": 1, "stroke-dasharray": "4 4" }, sigSvg);
+    label(sigSvg, sx2(0.07), sy2(0.62), "effon-", { "text-anchor": "middle", fill: COLOR.red, "font-size": 11 });
+    label(sigSvg, sx2(0.07), sy2(0.54), "drement", { "text-anchor": "middle", fill: COLOR.red, "font-size": 11 });
+    label(sigSvg, sx2(0.65), sy2(0.93) + 4, "f ≈ 1 : score inchangé", { "text-anchor": "middle", fill: COLOR.green, "font-size": 11 });
     label(sigSvg, PX1, PY1 + 34, "E × P", { "text-anchor": "end", fill: COLOR.text });
     label(sigSvg, PX0 + 4, PY0 + 4, "f", { fill: COLOR.text, "font-style": "italic" });
+
+    var guide = el("line", { x1: PX0, x2: PX0, y1: 0, y2: 0, stroke: COLOR.line, "stroke-width": 1 }, sigSvg);
+    var dot = el("circle", { r: 4.5, fill: COLOR.accent }, sigSvg);
+    var dotLabel = label(sigSvg, 0, 0, "", { fill: COLOR.text, "font-weight": 500, "font-size": 11 });
+    var slider = document.getElementById("sig-x"), out = document.getElementById("sig-out");
+    function updateDot() {
+      var x = slider ? Number(slider.value) / 100 : 0.15, y = f(x);
+      dot.setAttribute("cx", sx2(x)); dot.setAttribute("cy", sy2(y));
+      guide.setAttribute("x2", sx2(x)); guide.setAttribute("y1", sy2(y)); guide.setAttribute("y2", sy2(y));
+      dotLabel.setAttribute("x", sx2(x) + (x > 0.7 ? -8 : 8)); dotLabel.setAttribute("y", sy2(y) - 9);
+      dotLabel.setAttribute("text-anchor", x > 0.7 ? "end" : "start");
+      dotLabel.textContent = "f(" + fr(x, 2) + ") = " + fr(y, 2);
+      if (out) { out.textContent = "f(" + fr(x, 2) + ") = " + fr(y, 2); }
+    }
+    if (slider) { slider.addEventListener("input", updateDot); }
+    updateDot();
   }
 
-  // --- 4. Hystérésis à double seuil --------------------------------------
-  var hysSvg = document.getElementById("hys-svg");
-  if (hysSvg) {
-    var HX0 = 44, HX1 = 344, HY0 = 14, HY1 = 112, VMIN = 0.11, VMAX = 0.22;
-    function hx(i, n) { return HX0 + i / (n - 1) * (HX1 - HX0); }
-    function hy(v) { return HY1 - (v - VMIN) / (VMAX - VMIN) * (HY1 - HY0); }
+  // --- 4. Hystérésis à double seuil ---------------------------------------
+  var hysHost = document.getElementById("hyst-fig");
+  if (hysHost) {
+    var hysSvg = el("svg", { viewBox: "0 0 360 210", width: "100%", role: "img" }, hysHost);
+    var HX0 = 44, HX1 = 344, HY0 = 14, HY1 = 112, VMIN = 0.11, VMAX = 0.22, n = 120;
+    var hx = function (i) { return HX0 + i / (n - 1) * (HX1 - HX0); };
+    var hy = function (v) { return HY1 - (v - VMIN) / (VMAX - VMIN) * (HY1 - HY0); };
     var seed = 7;
-    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-    var n = 120, values = [];
+    var rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    var values = [];
     for (var j = 0; j < n; j++) {
       values.push(0.165 + 0.02 * Math.sin(j / 6.5) + 0.012 * (rnd() - 0.5) * 2 + 0.008 * Math.sin(j / 2.1));
     }
-    var single = [], hyst = [], alert = false, flipsSingle = 0, flipsHyst = 0, prevSingle = null;
+    var single = [], hyst = [], alert = false, flipsSingle = 0, flipsHyst = 0, prev = null;
     values.forEach(function (v) {
       var s = v < 0.15;
-      if (prevSingle !== null && s !== prevSingle) { flipsSingle++; }
-      prevSingle = s; single.push(s);
+      if (prev !== null && s !== prev) { flipsSingle++; }
+      prev = s; single.push(s);
       var before = alert;
-      if (!alert && v < 0.15) { alert = true; }
-      else if (alert && v > 0.18) { alert = false; }
+      if (!alert && v < 0.15) { alert = true; } else if (alert && v > 0.18) { alert = false; }
       if (before !== alert) { flipsHyst++; }
       hyst.push(alert);
     });
@@ -593,10 +566,10 @@
     label(hysSvg, HX1, hy(0.15) + 12, "alerte à 0,15", { "text-anchor": "end", fill: COLOR.red, "font-size": 11 });
     label(hysSvg, HX1, hy(0.18) - 5, "levée à 0,18", { "text-anchor": "end", fill: COLOR.green, "font-size": 11 });
     var path = "";
-    values.forEach(function (v, i) { path += (i === 0 ? "M" : "L") + hx(i, n).toFixed(1) + " " + hy(v).toFixed(1) + " "; });
+    values.forEach(function (v, i) { path += (i === 0 ? "M" : "L") + hx(i).toFixed(1) + " " + hy(v).toFixed(1) + " "; });
     el("path", { d: path, fill: "none", stroke: COLOR.text, "stroke-width": 1.4, opacity: 0.9 }, hysSvg);
     label(hysSvg, HX0, HY0 - 2, "E × P mesuré, bruité", { fill: COLOR.muted, "font-size": 11 });
-    function strip(y, states, title, flips) {
+    var strip = function (y, states, title, flips) {
       label(hysSvg, HX0, y - 4, title + " : " + flips + " basculements", { "font-size": 11, fill: COLOR.text });
       el("rect", { x: HX0, y: y, width: HX1 - HX0, height: 10, rx: 2, fill: COLOR.green, "fill-opacity": 0.35 }, hysSvg);
       var startI = null;
@@ -604,38 +577,15 @@
         var on = i < states.length && states[i];
         if (on && startI === null) { startI = i; }
         if (!on && startI !== null) {
-          el("rect", { x: hx(startI, n), y: y, width: Math.max(1.5, hx(i - 1, n) - hx(startI, n) + 1.5), height: 10, rx: 1, fill: COLOR.red, "fill-opacity": 0.9 }, hysSvg);
+          el("rect", { x: hx(startI), y: y, width: Math.max(1.5, hx(i - 1) - hx(startI) + 1.5), height: 10, rx: 1, fill: COLOR.red, "fill-opacity": 0.9 }, hysSvg);
           startI = null;
         }
       }
-    }
+    };
     strip(140, single, "Seuil unique", flipsSingle);
     strip(178, hyst, "Hystérésis à double seuil", flipsHyst);
     label(hysSvg, HX1, 200, "temps →", { "text-anchor": "end", "font-size": 11 });
-  }
-
-  // --- 5. Poids appris ----------------------------------------------------
-  var wSvg = document.getElementById("w-svg");
-  if (wSvg) {
-    var PANELS = [
-      { title: "Mission critique", w: [0.115, 0.127, 0.643, 0.114], dom: 2, note: "→ historique" },
-      { title: "Mission longue", w: [0.508, 0.165, 0.165, 0.163], dom: 0, note: "→ énergie" },
-      { title: "Mission essaim", w: [0.129, 0.145, 0.153, 0.573], dom: 3, note: "→ comportement" },
-      { title: "Conditions difficiles", w: [0.146, 0.543, 0.160, 0.151], dom: 1, note: "→ état physique" }
-    ];
-    var DIMS = ["E", "P", "H", "C"];
-    var panelW = 165, gap = 12, left = 24, top = 40, plotH = 130, baseY = top + plotH;
-    PANELS.forEach(function (p, pi) {
-      var x0 = left + pi * (panelW + gap);
-      label(wSvg, x0 + panelW / 2, 22, p.title, { "text-anchor": "middle", fill: COLOR.text, "font-weight": 500, "font-size": 12.5 });
-      el("line", { x1: x0, y1: baseY, x2: x0 + panelW, y2: baseY, stroke: COLOR.line }, wSvg);
-      p.w.forEach(function (v, di) {
-        var bw = 28, bx = x0 + 14 + di * 38, bh = v / 0.7 * plotH;
-        el("rect", { x: bx, y: baseY - bh, width: bw, height: bh, rx: 3, fill: di === p.dom ? COLOR.accent : COLOR.bar }, wSvg);
-        label(wSvg, bx + bw / 2, baseY - bh - 5, fr(v, 3), { "text-anchor": "middle", "font-size": 10.5, fill: di === p.dom ? COLOR.accent : COLOR.muted });
-        label(wSvg, bx + bw / 2, baseY + 15, DIMS[di], { "text-anchor": "middle", fill: COLOR.text, "font-size": 12 });
-      });
-      label(wSvg, x0 + panelW / 2, baseY + 36, p.note, { "text-anchor": "middle", fill: COLOR.accent, "font-size": 12, "font-weight": 500 });
-    });
+    var cap = document.getElementById("hyst-caption");
+    if (cap) { cap.textContent = "Même signal bruité autour du seuil : " + flipsSingle + " basculements avec un seuil unique, " + flipsHyst + " avec l'hystérésis à double seuil (dans le mémoire : 40 → 11)."; }
   }
 })();
