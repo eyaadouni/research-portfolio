@@ -23,9 +23,9 @@
       ar: "ماجستير بحث في علوم وتقنيات الاتصال<br>ENET'Com، جامعة صفاقس"
     },
     "card.status": {
-      fr: "Stage de recherche LaBRI / ENSEIRB-MATMECA, Bordeaux, 2026.<br>Basée à Gabès, Tunisie, mobile en France.",
-      en: "Research internship at LaBRI / ENSEIRB-MATMECA, Bordeaux, 2026.<br>Based in Gabès, Tunisia, mobile in France.",
-      ar: "تدريب بحثي في LaBRI / ENSEIRB-MATMECA، بوردو، 2026.<br>مقيمة في قابس، تونس، ومتنقلة في فرنسا."
+      fr: "Mastère obtenu en 2026 (mention Bien).<br>Stage de recherche LaBRI / ENSEIRB-MATMECA, Bordeaux.<br>Basée à Gabès, Tunisie, mobile en France.",
+      en: "Research Master's completed in 2026, with honours (mention Bien).<br>Research internship at LaBRI / ENSEIRB-MATMECA, Bordeaux.<br>Based in Gabès, Tunisia, mobile in France.",
+      ar: "ماجستير بحث متحصَّل عليه سنة 2026 بملاحظة حسن.<br>تدريب بحثي في LaBRI / ENSEIRB-MATMECA، بوردو.<br>مقيمة في قابس، تونس، ومتنقلة في فرنسا."
     },
     "card.link.email": { fr: "Email", en: "Email", ar: "البريد الإلكتروني" },
     "card.link.cvFr": { fr: "CV (FR)", en: "CV (FR)", ar: "السيرة الذاتية (فرنسي)" },
@@ -61,9 +61,9 @@
       ar: "من أنا؟"
     },
     "about.p1": {
-      fr: "Je suis développeuse Full-Stack et jeune chercheuse, passionnée par l'informatique, les nouvelles technologies et tout ce qui me pousse à apprendre, créer et aller plus loin.",
-      en: "I'm a Full-Stack developer and early-career researcher, passionate about computer science, new technologies, and anything that pushes me to learn, create, and go further.",
-      ar: "أنا مطوّرة Full-Stack وباحثة في بداية مسيرتها، شغوفة بالإعلامية والتقنيات الجديدة وبكل ما يدفعني إلى التعلّم والابتكار والمضي قدمًا."
+      fr: "Je suis développeuse Full-Stack et jeune chercheuse. Ce qui me fait avancer, ce sont les problèmes qui n'ont pas encore de réponse toute faite, et les outils qu'on construit pour y répondre.",
+      en: "I'm a Full-Stack developer and early-career researcher. What drives me are problems that don't have a ready-made answer yet, and the tools we build to solve them.",
+      ar: "أنا مطوّرة Full-Stack وباحثة في بداية مسيرتها. ما يدفعني إلى الأمام هي المشكلات التي لا تملك بعدُ حلًّا جاهزًا، والأدوات التي نبنيها لحلّها."
     },
     "about.p2": {
       fr: "Ma curiosité pour les sciences a commencé bien avant l'informatique. Depuis mon enfance, je suis fascinée par l'astronomie et l'exploration spatiale. Je passais des heures à lire des livres, des articles scientifiques et à apprendre par moi-même grâce aux ressources disponibles en ligne. Cette curiosité m'a finalement conduite vers l'informatique, un choix que j'ai fait par conviction après mon Baccalauréat en Sciences Expérimentales.",
@@ -76,14 +76,14 @@
       ar: "على مدار مسيرتي، طوّرت كفاءات متينة في تطوير الواجهات الأمامية والخلفية، وتطوير تطبيقات الويب والهاتف المحمول، والذكاء الاصطناعي، والشبكات، والأمن السيبراني. كما أحببت دائمًا أخذ المبادرة والعمل ضمن فريق. فبصفتي الكاتبة العامة لفرع IEEE الطلابي، نظّمت فعاليات، ومثّلت جامعتي، وتحدثت أمام الجمهور، وتعاونت مع شركاء ورواد أعمال."
     },
     "about.p4": {
-      fr: "J'ai ensuite choisi la voie de la recherche à travers un Mastère de Recherche en STIC à l'ENET'Com. Mes travaux sur l'optimisation des communications V2X par une orchestration intelligente du trafic de drones m'ont donné l'opportunité de rejoindre le LaBRI à Bordeaux pendant deux mois et demi et de découvrir un nouvel environnement scientifique et international.",
-      en: "I then chose the path of research through a Research Master's in STIC at ENET'Com. My work on optimizing V2X communications through intelligent drone traffic orchestration gave me the opportunity to join LaBRI in Bordeaux for two and a half months and discover a new, international scientific environment.",
-      ar: "اخترت بعد ذلك مسار البحث العلمي من خلال ماجستير بحث في تكنولوجيا المعلومات والاتصالات بـENET'Com. أتاح لي عملي حول تحسين اتصالات V2X عبر تنسيق ذكي لحركة الدرونز فرصة الالتحاق بمخبر LaBRI في بوردو لمدة شهرين ونصف واكتشاف بيئة علمية ودولية جديدة."
+      fr: "J'ai ensuite choisi la recherche, avec un Mastère de Recherche STIC à l'ENET'Com. Mon sujet : rétablir les communications V2X là où le réseau disparaît, grâce à des drones-relais choisis par un indice de confiance appris sur les données. Ce travail m'a menée au LaBRI, à Bordeaux, pour un stage de recherche. Je l'ai soutenu en 2026 avec mention Bien, et nous en avons tiré un article, soumis à la conférence VEHITS 2027.",
+      en: "I then chose research, with a Research Master's in STIC at ENET'Com. My topic: restoring V2X communications where the network disappears, using relay drones selected by a trust index learned from data. This work took me to LaBRI, in Bordeaux, for a research internship. I defended it in 2026 with honours (mention Bien), and we turned it into a paper submitted to the VEHITS 2027 conference.",
+      ar: "اخترت بعد ذلك مسار البحث العلمي من خلال ماجستير بحث في علوم وتقنيات الاتصال بـENET'Com. موضوعي: إعادة اتصالات V2X حيث تختفي الشبكة، بفضل درونز مُرحِّلة يتم اختيارها عبر مؤشر ثقة متعلَّم من البيانات. قادني هذا العمل إلى مخبر LaBRI في بوردو في إطار تدريب بحثي. ناقشته سنة 2026 بملاحظة حسن، واستخلصنا منه مقالًا علميًا قُدِّم إلى مؤتمر VEHITS 2027."
     },
     "about.p5": {
-      fr: "Je suis une personne curieuse, ambitieuse et toujours prête à relever de nouveaux défis. J'aime explorer des domaines différents, expérimenter, apprendre et surtout construire des choses nouvelles plutôt que de simplement suivre ce qui existe déjà.",
-      en: "I'm curious, ambitious, and always ready to take on new challenges. I love exploring different fields, experimenting, learning, and above all building new things rather than simply following what already exists.",
-      ar: "أنا شخصية فضولية وطموحة ومستعدة دائمًا لخوض تحديات جديدة. أحب استكشاف مجالات مختلفة، والتجريب، والتعلّم، وقبل كل شيء بناء أشياء جديدة بدل الاكتفاء باتباع ما هو موجود."
+      fr: "En parallèle, je continue à construire : des sites pour des entreprises en France, en freelance, une expérience d'économie comportementale en oTree, et mes premières contributions open source à skrub et scikit-learn, dont une correction d'accessibilité déjà intégrée à skrub. Curieuse et ambitieuse, je préfère toujours construire quelque chose de nouveau plutôt que suivre ce qui existe déjà.",
+      en: "Alongside this, I keep building: websites for companies in France as a freelancer, a behavioural economics experiment in oTree, and my first open-source contributions to skrub and scikit-learn, including an accessibility fix already merged into skrub. Curious and ambitious, I'd always rather build something new than simply follow what already exists.",
+      ar: "وبالتوازي مع ذلك، أواصل البناء: مواقع لشركات في فرنسا كعمل حر، وتجربة في الاقتصاد السلوكي باستخدام oTree، وأولى مساهماتي مفتوحة المصدر في skrub وscikit-learn، منها تصحيح يخص إمكانية الوصول تم دمجه فعلًا في skrub. فضولية وطموحة، أفضّل دائمًا بناء شيء جديد بدل الاكتفاء باتباع ما هو موجود."
     },
     "about.tagline": {
       fr: "La curiosité a commencé le voyage. La technologie l'a façonné. La recherche lui donne aujourd'hui une nouvelle direction.",
@@ -112,16 +112,81 @@
       ar: "عندما يفقد مقطع طريق تغطية اتصالات V2X، تعيد هذه الأطروحة إنشاءها من السماء. أولًا التغطية نفسها: أين يوضع الدرون المُرحِّل فوق المنطقة العمياء، وعلى أي ارتفاع حتى تراه كل مركبة بزاوية ارتفاع كافية، وكم عدد الأجهزة اللازمة عندما تكون المنطقة طويلة جدًا، وكيف يتم تعويضها عندما تتجاوز مدة المهمة طاقتها. ثم السؤال الذي تتركه الأدبيات العلمية مفتوحًا: من بين الأجهزة المتاحة، أيّها يجب تشغيله؟ أجيب عن ذلك بمؤشر الثقة التشغيلية (OTI)، الذي يمنح كل درون درجة على أربعة أبعاد بأوزان متعلَّمة من البيانات، وأدمجه في منصة متكاملة، من حساب الارتفاع إلى تبرير كل توصية."
     },
     "research.intro.p3": {
-      fr: "Mémoire rendu en septembre 2026. Un article scientifique issu de ce travail est en cours de rédaction, pour publication après la soutenance.",
-      en: "Thesis submitted in September 2026. A scientific paper based on this work is being drafted, for publication after the defense.",
-      ar: "أُودعت الأطروحة في سبتمبر 2026. ويجري حاليًا إعداد مقال علمي مستخلص من هذا العمل، للنشر بعد المناقشة."
+      fr: "Mémoire soutenu en 2026 avec mention Bien. Un article scientifique issu de ce travail a été soumis à la conférence VEHITS 2027.",
+      en: "Thesis defended in 2026 with honours (mention Bien). A scientific paper based on this work has been submitted to the VEHITS 2027 conference.",
+      ar: "نوقشت الأطروحة سنة 2026 بملاحظة حسن، وقُدِّم مقال علمي مستخلص من هذا العمل إلى مؤتمر VEHITS 2027."
     },
 
     "projects.title": { fr: "Projets", en: "Projects", ar: "المشاريع" },
     "projects.intro": {
-      fr: "Applications web menées de bout en bout, du cahier des charges au déploiement, en freelance ou en entreprise, ainsi que quelques travaux de design.",
-      en: "Web applications carried out end to end, from requirements to deployment, freelance or in-house, along with a few design projects.",
-      ar: "تطبيقات ويب أنجزتها من الألف إلى الياء، من تحديد المتطلبات إلى النشر، سواء كعمل حر أو داخل الشركة، بالإضافة إلى بعض أعمال التصميم."
+      fr: "Contributions open source, outils pour la recherche et applications web menées de bout en bout, du cahier des charges au déploiement, en freelance ou en entreprise, ainsi que quelques travaux de design.",
+      en: "Open-source contributions, research tools and web applications carried out end to end, from requirements to deployment, freelance or in-house, along with a few design projects.",
+      ar: "مساهمات مفتوحة المصدر، وأدوات للبحث العلمي، وتطبيقات ويب أنجزتها من الألف إلى الياء، من تحديد المتطلبات إلى النشر، كعمل حر أو داخل الشركة، بالإضافة إلى بعض أعمال التصميم."
+    },
+    "projects.skrub.meta": {
+      fr: "Open source · Inria · 2026",
+      en: "Open source · Inria · 2026",
+      ar: "مفتوح المصدر · Inria · 2026"
+    },
+    "projects.skrub.title": {
+      fr: "Accessibilité du TableReport de skrub",
+      en: "Accessibility of skrub's TableReport",
+      ar: "إمكانية الوصول في TableReport الخاص بـskrub"
+    },
+    "projects.skrub.text": {
+      fr: "skrub est une bibliothèque Python d'Inria pour préparer les données tabulaires avant l'apprentissage automatique. J'ai repéré que plusieurs boutons de son rapport interactif (copier, fermer, filtrer les colonnes) n'avaient pas de nom accessible pour les lecteurs d'écran (WCAG 4.1.2). J'ai ouvert l'issue, proposé la correction, et ma pull request a été acceptée et intégrée à la version 0.12. J'ai aussi signalé un problème de focus clavier sur scikit-learn.",
+      en: "skrub is an Inria Python library for preparing tabular data before machine learning. I noticed that several buttons in its interactive report (copy, close, column filter) had no accessible name for screen readers (WCAG 4.1.2). I opened the issue, proposed the fix, and my pull request was accepted and merged for release 0.12. I also reported a keyboard-focus issue in scikit-learn.",
+      ar: "skrub مكتبة Python من Inria لتحضير البيانات الجدولية قبل التعلّم الآلي. لاحظت أن عدة أزرار في تقريرها التفاعلي (النسخ، الإغلاق، تصفية الأعمدة) لا تملك اسمًا مقروءًا لقارئات الشاشة (WCAG 4.1.2). فتحت المشكلة، واقترحت التصحيح، وتم قبول طلب الدمج ودمجه في الإصدار 0.12. كما أبلغت عن مشكلة في تركيز لوحة المفاتيح في scikit-learn."
+    },
+    "projects.skrub.btn1": {
+      fr: "PR #2389",
+      en: "PR #2389",
+      ar: "طلب الدمج ‎#2389"
+    },
+    "projects.skrub.btn2": {
+      fr: "Issue scikit-learn",
+      en: "scikit-learn issue",
+      ar: "مشكلة scikit-learn"
+    },
+    "projects.easydoor.meta": {
+      fr: "Freelance · Next.js · 2026",
+      en: "Freelance · Next.js · 2026",
+      ar: "عمل حر · Next.js · 2026"
+    },
+    "projects.easydoor.title": {
+      fr: "EasyDoor Formation — site d'un centre de formation",
+      en: "EasyDoor Formation — website for a training centre",
+      ar: "EasyDoor Formation — موقع مركز تكوين"
+    },
+    "projects.easydoor.text": {
+      fr: "Nouveau site, créé de zéro, pour un centre de formation certifié Qualiopi spécialisé dans les portes et portails automatiques, en France. Pages formations et sessions, pré-inscription en ligne enregistrée en base de données, e-mails automatiques de confirmation et d'alerte, nom de domaine, référencement, et un site qui a passé l'audit Qualiopi.",
+      en: "A brand-new website, built from scratch, for a Qualiopi-certified training centre specialising in automatic doors and gates in France. Course and session pages, online pre-registration stored in a database, automatic confirmation and alert e-mails, domain name, search indexing, and a site that passed the Qualiopi audit.",
+      ar: "موقع جديد أُنجز من الصفر لمركز تكوين حاصل على شهادة Qualiopi ومتخصص في الأبواب والبوابات الأوتوماتيكية في فرنسا: صفحات التكوينات والدورات، تسجيل مسبق عبر الإنترنت محفوظ في قاعدة بيانات، رسائل تأكيد وتنبيه آلية، اسم النطاق، الفهرسة في محركات البحث، وموقع اجتاز تدقيق Qualiopi."
+    },
+    "projects.easydoor.btn": {
+      fr: "Voir le site",
+      en: "Visit the site",
+      ar: "زيارة الموقع"
+    },
+    "projects.otree.meta": {
+      fr: "Recherche expérimentale · oTree · 2026",
+      en: "Experimental research · oTree · 2026",
+      ar: "بحث تجريبي · oTree · 2026"
+    },
+    "projects.otree.title": {
+      fr: "L'eau partagée — jeu de bien commun en oTree",
+      en: "Shared water — a public-goods game in oTree",
+      ar: "الماء المشترك — لعبة المنفعة العامة في oTree"
+    },
+    "projects.otree.text": {
+      fr: "Expérience d'économie comportementale prête pour le laboratoire, le web ou le terrain sur tablettes : trois viticulteurs partagent une réserve d'eau pendant cinq tours. Deux conditions (avec ou sans norme sociale), test de compréhension, questionnaire final, tests automatiques par des bots à chaque push, déploiement Docker avec PostgreSQL et sauvegardes quotidiennes.",
+      en: "A behavioural economics experiment ready for the lab, online or in the field on tablets: three winegrowers share a water reserve over five rounds. Two conditions (with or without a social norm), comprehension test, final survey, automated bot tests on every push, and Docker deployment with PostgreSQL and daily backups.",
+      ar: "تجربة في الاقتصاد السلوكي جاهزة للمخبر أو للإنترنت أو للميدان على اللوحات الرقمية: ثلاثة مزارعي كروم يتقاسمون خزان ماء على مدى خمس جولات. شرطان تجريبيان (مع معيار اجتماعي أو بدونه)، اختبار فهم، استبيان نهائي، اختبارات آلية بواسطة بوتات عند كل push، ونشر عبر Docker مع PostgreSQL ونسخ احتياطية يومية."
+    },
+    "projects.otree.btn": {
+      fr: "Code sur GitHub",
+      en: "Code on GitHub",
+      ar: "الكود على GitHub"
     },
     "projects.placeholder": {
       fr: "Cette page arrive dans la prochaine étape.",
@@ -175,9 +240,29 @@
     },
     "experience.amitech.place": { fr: "À distance, France", en: "Remote, France", ar: "عن بعد، فرنسا" },
     "experience.amitech.text": {
-      fr: "Développement d'Alloprof, un réseau social éducatif qui connecte élèves, enseignants et établissements, avec contrôle parental pour les mineurs, en stack MERN. Meilleur projet de fin d'études 2024, distingué par le ministère.",
-      en: "Developed Alloprof, an educational social network connecting students, teachers, and schools, with parental controls for minors, built on the MERN stack. Best Graduation Project 2024, recognized by the ministry.",
-      ar: "تطوير Alloprof، شبكة اجتماعية تعليمية تربط التلاميذ والأساتذة والمؤسسات، مع رقابة أبوية للقصّر، باستخدام حزمة MERN. أفضل مشروع تخرج 2024، حاز على تنويه من الوزارة."
+      fr: "Développement d'Alloprof, un réseau social éducatif qui connecte élèves, enseignants et établissements, avec contrôle parental pour les mineurs, en stack MERN. Meilleur projet de fin d'études 2024 du département informatique de l'ISET Djerba.",
+      en: "Developed Alloprof, an educational social network connecting students, teachers, and schools, with parental controls for minors, built on the MERN stack. Best graduation project 2024 of the computer science department at ISET Djerba.",
+      ar: "تطوير Alloprof، شبكة اجتماعية تعليمية تربط التلاميذ والأساتذة والمؤسسات، مع رقابة أبوية للقصّر، باستخدام حزمة MERN. أفضل مشروع تخرج لسنة 2024 بقسم الإعلامية في ISET جربة."
+    },
+    "experience.freelance.period": {
+      fr: "Depuis 2022",
+      en: "Since 2022",
+      ar: "منذ 2022"
+    },
+    "experience.freelance.title": {
+      fr: "Développeuse web freelance",
+      en: "Freelance web developer",
+      ar: "مطوّرة ويب مستقلة"
+    },
+    "experience.freelance.place": {
+      fr: "À distance, France",
+      en: "Remote, France",
+      ar: "عن بُعد، فرنسا"
+    },
+    "experience.freelance.text": {
+      fr: "Création et maintenance de sites pour des entreprises en France, dont le site du centre de formation EasyDoor Formation (Next.js, Supabase, Vercel) et le site d'EasyLift, ascensoriste à Paris et Dakar : pages, formulaires, bases de données, e-mails automatiques, corrections et mises à jour.",
+      en: "Building and maintaining websites for companies in France, including the EasyDoor Formation training centre (Next.js, Supabase, Vercel) and EasyLift, a lift company in Paris and Dakar: pages, forms, databases, automatic e-mails, fixes and updates.",
+      ar: "إنشاء مواقع لشركات في فرنسا وصيانتها، منها موقع مركز التكوين EasyDoor Formation (Next.js وSupabase وVercel) وموقع EasyLift للمصاعد في باريس وداكار: صفحات، استمارات، قواعد بيانات، رسائل آلية، تصحيحات وتحديثات."
     },
 
     "experience.cyberparc.period": { fr: "Janvier – Février 2023", en: "January – February 2023", ar: "جانفي – فيفري 2023" },

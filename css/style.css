@@ -1724,3 +1724,19 @@ html[dir="rtl"] .timeline__logo {
     font-size: 11.5px;
   }
 } 
+/* Liens multiples sous une carte de projet */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.project-card__links .btn {
+  margin-top: 6px;
+}
+
+.project-card__links .btn {
+  padding: 7px 12px;
+  font-size: 13.5px;
+}
